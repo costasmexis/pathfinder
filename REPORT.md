@@ -1,16 +1,17 @@
 # pathfinder — results report (2026-12-29)
 
+pathfinder searches KEGG for routes between two metabolites on a graph whose edges are weighted by atom conservation (CAR, the conserved atom ratio), extends that weight from the ~34% of KEGG pairs with curated values to every pair (atom mapping + machine learning), then selects host-feasible reactions and checks thermodynamics (max-min driving force, MDF) and yield (flux balance analysis, FBA). See `README.md` for the method; this report holds the results.
+
 Everything below is reproduced by the numbered scripts in `experiments/` (env: `requirements.txt`; atom mapping needs `pf-map`, thermodynamics needs `pf-thermo`, see the header of each script). Raw outputs are in `results/`.
 All pathway numbers use NICEpath's protocol: rank of the reference pathway among the K=100 shortest paths (not found = miss).
 
 ## 1. Headline
 
-1. **The original "62%" is not a measured result.** It is a hand-typed `(50-19)/50` cell. The notebook's own computed output is 46%, and my re-run of the unmodified code gives top-1 = 23/50 = 46% (`00_repro_original.py`).
-2. **The ML stage as published hurts pathway recovery** (curated-only 60 → ML-augmented 44 top-1 on NICEpath-50), and the reported 96.9% classifier accuracy is leakage (compound-disjoint AUC 0.88).
-3. **Soft weights fix the hard-filter loss.** With soft CAR distances, curated pairs alone reproduce NICEpath within 2 points (72/84/88/88/92 vs their 74/86/90/92/94), which validates the search code.
-4. **Where the repo can claim something NICEpath cannot: coverage.** On an independent benchmark (1,044 MetaCyc pathways mapped to KEGG), curated pairs recover **25.1%** of the pathways at K=100; adding atom-mapped and ML-predicted pair scores recovers **66.3%** (held-out half, n=522; 95% CI 62.5–70.1) and top-1 rises from 10.9% to 23.8%.
-5. **The price is precision on central metabolism**: top-1 on NICEpath-50 drops from 64–72% to 40–54% depending on how much the predicted scores are trusted (α, section 5). It is a dial, not a free lunch.
-6. **Host integration works end to end.** With ranked, host-aware search, 12/12 butanol source metabolites yield a feasible pathway in iML1515 (11/12 also thermodynamically feasible), versus 8/12 with the original single-path logic. FBA yield for every feasible pathway is the stoichiometric limit (1 mol/mol = 0.41 g/g), matching Shen et al. 2011's theoretical maximum.
+1. **Soft CAR weights beat a hard main/not-main filter.** Deleting non-main KEGG pairs gives top-1 = 60% on the 50 NICEpath reference pathways; soft CAR distances on the same pairs give 64–72%. With NICEpath's exponential distance, curated pairs reach 72/84/88/88/92 against NICEpath's published 74/86/90/92/94, which validates the search implementation.
+2. **Coverage is what the extended score buys.** On an independent benchmark (1,044 MetaCyc pathways mapped to KEGG), curated pairs recover **25.1%** of the pathways at K=100; adding atom-mapped and learned pair scores recovers **66.3%** (held-out half, n=522; 95% CI 62.5–70.1), and top-1 rises from 10.9% to 23.8%.
+3. **The price is precision on central metabolism**: top-1 on NICEpath-50 drops from 64–72% to 40–54% depending on how much the extended scores are trusted (α, section 5). It is a dial, not a free lunch.
+4. **A learned pair classifier must be evaluated compound-disjoint.** LightGBM reaches AUC 0.939 that way; a fingerprint-sum Random Forest reaches 0.882 compound-disjoint but 0.994 under a random split, because the 21,071 labelled rows are only 9,326 unique pairs.
+5. **Host integration works end to end.** With ranked, host-aware search, 12/12 butanol source metabolites yield a feasible pathway in iML1515 (11/12 also thermodynamically feasible; 8/12 in e_coli_core). FBA yield for every feasible pathway is the stoichiometric limit (1 mol/mol = 0.41 g/g), matching Shen et al. 2011's theoretical maximum, so FBA cannot rank pathways.
 
 ## 2. Benchmarks
 
@@ -22,21 +23,27 @@ All pathway numbers use NICEpath's protocol: rank of the reference pathway among
 
 Selection of the final score variant used the MetaCyc **dev half** (522 pathways, seed 0); the numbers below marked "test" use the other half.
 
-## 3. Phase 0–1: bug fixes and soft weights (NICEpath-50, top-1/3/5/10/100)
+## 3. Hard filter versus soft weights (NICEpath-50, top-1/3/5/10/100)
 
-| Configuration | top-1 | 3 | 5 | 10 | 100 |
-|---|---|---|---|---|---|
-| Original code, as written (`00`) | 46 | – | – | – | – |
-| Fixed pipeline, legacy ML hard filter (`01`) | 46 | 70 | 70 | 70 | 72 |
-| Hard filter, curated pairs only | 60 | 76 | 76 | 76 | 78 |
-| **Soft weights, curated pairs, 1/CAR** | 64 | 80 | 86 | 86 | 90 |
-| **Soft weights, curated pairs, exponential** | 72 | 84 | 88 | 88 | 92 |
-| NICEpath, exponential (published) | 74 | 86 | 90 | 92 | 94 |
-| Soft weights, all curated + all ML-predicted pairs, exponential | 40 | 68 | 76 | 78 | 84 |
+| Configuration | top-1 | 3 | 5 | 10 | 100 | not found |
+|---|---|---|---|---|---|---|
+| *Hard filter, edge weight = relative molecular-weight difference* | | | | | | |
+| KEGG "main" pairs only | 60 | 78 | 78 | 78 | 78 | 11 |
+| + pairs predicted "main" by a fingerprint-sum Random Forest | 42 | 58 | 64 | 70 | 72 | 14 |
+| No filter (all pairs) | 36 | 64 | 70 | 76 | 78 | 11 |
+| *Soft weights, curated pairs only* | | | | | | |
+| 1/CAR | 64 | 80 | 86 | 86 | 90 | 5 |
+| √(1/CAR) | 54 | 74 | 74 | 80 | 84 | 8 |
+| exponential | 72 | 84 | 88 | 88 | 92 | 4 |
+| *NICEpath, exponential (published)* | 74 | 86 | 90 | 92 | 94 | – |
+| *Soft weights, hybrid score* | | | | | | |
+| 1/CAR, α = 1 | 40 | 70 | 78 | 82 | 88 | 6 |
+| 1/CAR, α = 1, cofactor nodes removed | 40 | 74 | 80 | 84 | 92 | 4 |
+| 1/CAR, α = 0.5 | 54 | 78 | 84 | 86 | 90 | – |
 
-Why the hard filter lost: 30 of the 285 reference edges (10.5%) are pairs KEGG labels "not main"; the ML stage removed none. Reference pathways simply use pairs KEGG calls non-main.
+Why the hard filter loses: 30 of the 285 reference edges (10.5%) are pairs KEGG labels "not main"; the learned classifier removed none, but added distractor edges. On this benchmark every reference edge is already a curated pair, so extended scores can only add distractors. (`01_hard_filter_baselines.py`, `02_phase1_soft_weights.py`, `14_pareto.py`.)
 
-## 4. Phase 2–3: data, labels and ML
+## 4. Pair labels, the learned score and score variants
 
 **Labels (atom mapping).** RXNMapper on KEGG reactions gives CAR for 8,955/10,745 reactions (rest have generic `*` groups or coefficients > 4). On the 7,996 known pairs it agrees with NICEpath's CAR at Spearman 0.949 (MAE 0.027). It yields a mapped CAR > 0 for 8,231 of the 20,700 previously unscored pairs (39.8%); 11,782 (56.9%) belong to reactions that mapped but contain no atom-conserving pair.
 
@@ -44,14 +51,14 @@ Why the hard filter lost: 30 of the 285 reference edges (10.5%) are pairs KEGG l
 
 | Model | AUC (main) | MCC | Spearman (CAR) |
 |---|---|---|---|
-| Legacy RF, fingerprint sum | 0.882 | 0.567 | – |
+| Random Forest on summed fingerprints | 0.882 | 0.567 | – |
 | Formula Jaccard (FindPrimaryPairs-like) | 0.785 | – | – |
 | MCS-ratio CAR proxy | 0.795 | – | 0.834 |
 | Tanimoto | 0.753 | – | – |
 | **LightGBM, dense + reaction-context features, binary** | **0.939** | **0.784** | – |
 | LightGBM, dense + reaction-context, CAR regression | 0.844 | – | 0.942 (MAE 0.042) |
 
-The leak in the legacy numbers: 21,071 rows are only 9,326 unique pairs; random split AUC 0.994 → compound-disjoint 0.88. Fingerprint features add nothing once dense and reaction-context features are present. Model vs atom mapper on unknown pairs: Spearman 0.953, so there is no detectable domain shift between labelled and unlabelled pairs (an earlier hypothesis that there was one was refuted).
+A random split inflates the Random Forest to AUC 0.994 (the 21,071 labelled rows are only 9,326 unique pairs, and compounds recur across pairs); compound-disjoint it is 0.88. Fingerprint features add nothing once dense and reaction-context features are present. Model vs atom mapper on unknown pairs: Spearman 0.953, so there is no detectable domain shift between labelled and unlabelled pairs.
 
 **Score variants (distance transform in the second column).** Final selection on the dev half by MRR: hybrid score = NICEpath CAR if known, else mapped CAR, else ML-regressed CAR, with distance 1/CAR (`results/pair_scores_final.csv`).
 
@@ -84,9 +91,9 @@ Unknown-pair scores of the hybrid are multiplied by α (α = 1 trusts them fully
 
 At 1/CAR with α between 0.4 and 0.5 the curated-only NICEpath-50 top-10/top-100 (86/90) is kept, top-1 loses 4–10 points (within CI), and MetaCyc top-100 grows 2.3–2.5×. α was not tuned on a held-out set; the grid is reported as is, and α = 0.5 is simply its middle value.
 
-**Cofactor nodes (`15_butanol_reference.py`).** Excluding cofactors (CoA, ATP, NAD…) as intermediate nodes never hurts and helps on all three benchmarks (hybrid, 1/CAR): NICEpath-50 top-3/top-100 70→74 / 88→92, MetaCyc top-1/10/100 22.8/56.7/65.7 → 23.9/59.3/67.7, PyMiner-18 unchanged. Without it the search routes through CoA (e.g. 2-oxoglutarate → CoA → butanal). This was found through the butanol case study and applied to all benchmarks afterwards, not tuned on them.
+**Cofactor nodes (`15_butanol_reference.py`).** Excluding cofactors (CoA, ATP, NAD…) as intermediate nodes never hurts and helps on two of the three benchmarks (hybrid, 1/CAR): NICEpath-50 top-3/top-100 70→74 / 88→92, MetaCyc top-1/10/100 22.8/56.7/65.7 → 23.9/59.3/67.7, PyMiner-18 unchanged. Without it the search routes through CoA (e.g. 2-oxoglutarate → CoA → butanal). This was found through the butanol case study and applied to all benchmarks afterwards, not tuned on them.
 
-## 6. Phase 4: butanol case study (`08`, `09`, `12`, `15`, `16`)
+## 6. Butanol case study (`08`, `09`, `12`, `15`, `16`)
 
 Target 1-butanol (C06142), 12 source metabolites, K=100 candidates per source, cofactor nodes removed, first 5 host-feasible pathways kept per source and host.
 
@@ -96,7 +103,7 @@ Target 1-butanol (C06142), 12 source metabolites, K=100 candidates per source, c
 | … with MDF > 0 and carrying flux | 7/12 | **11/12** |
 | Pathways kept / with MDF > 0 | 30 / 26 | 45 / 38 |
 
-Failures of the old logic (4/12 sources) were host infeasibility, not the `else: break` bug: the top-ranked path needs a co-reactant the host does not have (propanoyl-CoA, 2-methylmalate…) or the source is not a host metabolite. The ranked, host-aware search (`Pathway.find_feasible_pathway`, K=100) finds a feasible alternative at a median rank of ~12.
+The top-ranked candidate is often infeasible: it needs a co-reactant the host does not have (propanoyl-CoA, 2-methylmalate…) or the source is not a host metabolite. The ranked, host-aware search (`Pathway.find_feasible_pathway`, K=100) finds a feasible alternative at a median rank of ~12.
 
 **Thermodynamics** (eQuilibrator 3 component contribution, offline, pH 7.4, I 0.25 M, pMg 3, 298 K; MDF with 1 µM–10 mM bounds and ratio limits NADH/NAD⁺ 0.02–1, NADPH/NADP⁺ 1–60, ATP/ADP 1–10, acetyl-CoA/CoA 0.1–10; the free-ratio MDF is stored alongside). Sanity checks agree with the literature: thiolase ΔG'° +25.0 ± 0.9 kJ/mol, hbd −14.4, crt +3.3, ter −51.2.
 
@@ -115,7 +122,7 @@ Failures of the old logic (4/12 sources) were host infeasibility, not the `else:
 - **No wet-lab validation.** The butanol case is a retrospective check of one known route.
 - iML1515 KEGG annotation covers only cytosolic metabolites with a `kegg.compound` annotation; others are treated as absent.
 
-## 8. What the data supports for a paper
+## 8. What the data supports
 
-- **Supported:** (a) the legacy ML evaluation was leaky and the "62%" was not a measurement; (b) soft CAR weights recover NICEpath-level accuracy on its own benchmark; (c) atom-mapped plus predicted scores more than double independent-benchmark recovery (25% → 66% top-100, 11% → 24% top-1) at a controllable cost in central-metabolism top-1; (d) the pipeline now closes the loop to thermodynamics (MDF) and host FBA, with the known butanol route found at rank 7–11 and its thermodynamic bottleneck identified.
+- **Supported:** (a) soft CAR weights recover NICEpath-level accuracy on its own benchmark and beat a hard filter; (b) random-split evaluation of a pair classifier is inflated (AUC 0.994 vs 0.88); (c) atom-mapped plus learned scores more than double independent-benchmark recovery (25% → 66% top-100, 11% → 24% top-1) at a controllable cost in central-metabolism top-1; (d) the pipeline closes the loop to thermodynamics (MDF) and host FBA, with the known butanol route found at rank 7–11 and its thermodynamic bottleneck identified.
 - **Not supported:** "better than NICEpath" on its own benchmark (best 72–74% top-1 either way); a yield advantage of any pathway over another; any claim about unmapped (non-KEGG) chemistry.
