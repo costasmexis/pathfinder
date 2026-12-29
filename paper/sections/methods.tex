@@ -1,0 +1,63 @@
+\section{Methodology}\label{sec:methods}
+
+In the terms of the workflow of Section~\ref{sec:background}, the database (KEGG), the representation (a substrate graph) and the search ($K$ shortest loopless paths) are held fixed, and the pruning and weighting, which is the pair score, is what varies. The methodology has four parts: a search whose only variable component is the pair score (Sections~\ref{sec:m:graph} and~\ref{sec:m:score}), an evaluation that separates the contributions of the components (Sections~\ref{sec:m:bench}--\ref{sec:m:compared}), a test beyond KEGG (Section~\ref{sec:m:beyond}), and a host-integration stage that connects the ranked paths to engineering criteria (Section~\ref{sec:m:host}). Fig.~\ref{fig:workflow} summarizes the workflow.
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}[node distance=5mm and 5mm, box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt,minimum height=9mm,fill=blue!6,text width=3.2cm}, arr/.style={-{Stealth[length=2mm]},thick}]
+\node[box](a){KEGG reactions: substrate--product pairs};
+\node[box,right=of a](b){Pair score $s$: curated, mapped or learned};
+\node[box,right=of b](c){$K$ shortest paths, cofactors excluded};
+\node[box,below=of c](d){Reaction per step that the host can run};
+\node[box,left=of d](e){Max--min driving force};
+\node[box,left=of e](f){FBA yield in host model};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);\draw[arr](e)--(f);
+\end{tikzpicture}
+\caption{Workflow of \pf. The pair score is the only component that differs between the methods compared; the stages after the ranked paths form the host-integration layer.}\label{fig:workflow}
+\end{figure*}
+
+\subsection{Graph and path search}\label{sec:m:graph}
+Nodes are KEGG compounds (8,591) and edges are the substrate--product pairs of KEGG reactions (30,026 before cofactor removal). Every pair keeps an edge, and its length is a decreasing function of its score $s\in(0,1]$: $1/s$, $\sqrt{1/s}$ or $e^{1/s}/e$, with a floor of 0.004 on $s$ that bounds the length. Cofactors (209 compounds, among them CoA, ATP and NAD$^+$) are excluded as intermediate nodes, because otherwise the search passes through them (for example 2-oxoglutarate $\rightarrow$ CoA $\rightarrow$ butanal) and returns paths that use one reaction forward and then backward. NICEpath applies the same rule to CoA by default \citep{Hafner2021}; here it covers all cofactors. The $K=100$ shortest simple paths are found with Yen's algorithm \citep{Yen1971}.
+
+\subsection{Pair score}\label{sec:m:score}
+Each pair takes the first available of three scores.
+\begin{enumerate}
+\item \emph{Curated CAR} of NICEpath's Supplementary Table~S2 (10,740 pairs).
+\item \emph{Mapped CAR.} Every KEGG reaction is atom-mapped with RXNMapper, and CAR is computed for each reactant--product pair from the mapping. Of 10,745 reactions, 8,955 can be mapped; the others contain generic groups or stoichiometric coefficients above 4.
+\item \emph{Learned CAR} from a LightGBM regression on dense pair features (heavy-atom counts and ratio, formula Jaccard, maximum-common-substructure ratio, Tanimoto similarity, flags for cofactors, polymers and generic groups) and on reaction-context features (whether the pair is the mutual best match within its reaction, as in PyMiner).
+\end{enumerate}
+The combination is the \emph{hybrid} score. A factor $\alpha\in(0,1]$ may multiply the scores of uncurated pairs, so that $\alpha=1$ trusts them fully and smaller values prefer curated pairs. This dial is the only tunable quantity of the method.
+
+The classifiers are evaluated by compound-disjoint cross-validation (5 folds, 3 seeds). A pair is a test pair of a fold only if both of its compounds are in the held-out fold, and a training pair only if neither is. The purpose is to remove the leakage described in Section~\ref{sec:background}.
+
+\subsection{Benchmarks and protocol}\label{sec:m:bench}
+Following NICEpath, a reference pathway is found at the rank where its ordered compound list equals one of the $K=100$ shortest paths between its end points, and the measure is the share of reference pathways found at rank $k$ or better (top-$k$). Three sets are used (Table~\ref{tab:bench}). NICEpath-50 is NICEpath's own test set (its Supplementary Table~S3), and it shares its origin with the curated CAR table, so it cannot serve as independent evidence for a method that uses the table. MetaCyc-KEGG contains the 1,044 of PyMiner's 2,812 MetaCyc linear pathways in which every compound maps to KEGG and the path is loop-free and unique (666 biosynthesis and 378 degradation pathways of 3--12 steps). PyMiner-18 contains 18 of the 20 experimentally verified pathways of PyMiner; two could not be mapped.
+
+\begin{table*}[t]\centering\small
+\caption{Benchmark sets.}\label{tab:bench}
+\begin{tabular}{@{}lrll@{}}\toprule
+Set & $n$ & Origin & Independent of NICEpath?\\\midrule
+NICEpath-50 & 50 & NICEpath Table S3, mostly central metabolism & No\\
+MetaCyc-KEGG & 1,044 & PyMiner's MetaCyc pathways, fully mapped to KEGG & Yes\\
+PyMiner-18 & 18 & PyMiner's experimentally verified set & Yes\\\bottomrule
+\end{tabular}\end{table*}
+
+The score variant was chosen on a dev half of MetaCyc-KEGG (522 pathways, seed 0) by mean reciprocal rank and reported on the other half; NICEpath-50 and PyMiner-18 were never used for selection. Intervals are percentile bootstrap over pathways (2,000 resamples), paired when two methods are compared. For each graph a \emph{ceiling} is the share of reference pathways whose every edge it contains, so that coverage can be separated from scoring.
+
+\subsection{Compared methods}\label{sec:m:compared}
+All methods were scored on the same reference pathways by the same measure.
+\begin{itemize}
+\item \emph{NICEpath}: the authors' code, run unchanged on their Table~S2, which reproduces their published top-$k$ on NICEpath-50; and the same code with RXNMapper CAR rows added for the pairs that S2 lacks.
+\item \emph{KEGG main pairs}: a hard filter with unit edge weights.
+\item \emph{FindPrimaryPairs}: PSAMM predictions on 9,444 of the 10,745 reactions (1,301 have formulas it cannot parse), used with hop counts and with a CAR computed from the heavy atoms it transfers.
+\item \emph{PyMiner}: the tool itself (KEGG network, maximum length equal to the number of steps of the reference, main-pair tolerance $\epsilon=0.1$, its strictest setting, and $\epsilon=1.0$, which keeps every carbon-transferring pair, written $t$ in the tables and figures; 120~s per query), and its published pair sets as unit-weight graphs in our search (``emulation'', which matches the tool within 1 point at top-10 and top-100). PyMiner returns an unordered list, so the rank of the reference is its expected position under random order among the pathways of equal length, and a reference that is not returned is a miss.
+\item \emph{RetroPath2.0}: RetroRules rr02 rules of diameter 12--16, three steps, applied to 23 three-step pathways with a sink of KEGG cofactor structures; the tool returns a scope, not a ranking.
+\end{itemize}
+
+\subsection{Beyond KEGG}\label{sec:m:beyond}
+PyMiner merges KEGG, Rhea and MetaCyc into the database KndPad. The reaction table in its S1 Table, which is the one used here, has 20,237 compounds and 25,514 reactions, of which 9,928 are linked to KEGG, 10,574 to Rhea and 3,661 only to MetaCyc. All reactions were atom-mapped with RXNMapper (96\,\% mapped), each pair received the largest mapped CAR over the reactions that contain it, and the 2,812 MetaCyc pathways were ranked among $K=100$ paths with length $1/\mathrm{CAR}$.
+
+\subsection{Host integration, thermodynamics and yield}\label{sec:m:host}
+For each step of a path the candidate KEGG reactions are tried in turn, and a candidate is accepted if its direction can be chosen so that every substrate is available, that is, either a metabolite of the host model (matched through all its KEGG annotations, in any compartment) or the product of an earlier step. The ranked paths are walked until one is feasible. Hosts are the BiGG model \textit{e\_coli\_core} and iML1515 \citep{Monk2017}, handled with COBRApy \citep{Ebrahim2013}. Standard transformed Gibbs energies come from eQuilibrator 3 \citep{Beber2022,Noor2013}, run offline at pH 7.4, ionic strength 0.25~M, pMg 3 and 298~K. The MDF is the linear program of \citet{Noor2014}, with metabolite concentrations between 1~\textmu M and 10~mM and the physiological ratio limits NADH/NAD$^+$ 0.02--1, NADPH/NADP$^+$ 1--60, ATP/ADP 1--10 and acetyl-CoA/CoA 0.1--10; without them the optimizer selects extreme cofactor ratios. A route is thermodynamically feasible if its MDF is positive. For the yield, the oriented pathway and a product demand are added to the model and the product flux is maximized at a glucose uptake of 10~mmol\,gDW$^{-1}$\,h$^{-1}$, aerobically and anaerobically, with and without growth forced to at least 10\,\% of the wild-type optimum.
+
+\subsection{Case studies}
+The first case study is 1-butanol (C06142) from 12 source metabolites: acetaldehyde, acetyl-CoA, phosphoenolpyruvate, pyruvate, (R)- and (S)-malate, fumarate, succinate, oxaloacetate, succinyl-CoA, dihydroxyacetone phosphate and citrate. The first five host-feasible pathways of each source are retained. The experimentally validated reference is the thiolase, Hbd, Crt, Ter and AdhE2 route of \citet{Shen2011}. The second case is a design check. \citet{Lan2012} avoided the thermodynamically unfavorable thiolase condensation ($\Delta G'^\circ=+25$~kJ/mol) by driving it with ATP through malonyl-CoA, and the question is whether the search ranks this bypass and whether the MDF module separates it from the thiolase route.

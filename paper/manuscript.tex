@@ -1,0 +1,85 @@
+%% Manuscript draft (Elsevier CAS double-column template, as used for the NODE4BIO paper; target journal to be confirmed)
+\documentclass[a4paper,fleqn]{cas-dc}
+
+\usepackage[authoryear]{natbib}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\pf}{\textit{pathfinder}}
+\newcommand{\CAR}{\mathrm{CAR}}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Atom mapping and conserved-atom pathway search}
+\shortauthors{K. Mexis et~al.}
+
+\title [mode = title]{Atom mapping as the missing coverage in conserved-atom pathway search: a controlled comparison and a thermodynamic assessment of butanol routes}
+
+\author[1]{Konstantinos Mexis}
+\cormark[1]
+\ead{costasmexis@gmail.com}
+\credit{Conceptualization, Methodology, Software, Formal analysis, Investigation, Visualization, Writing -- original draft}
+
+\author[1]{Stefanos Xenios}
+\author[1]{Nikos Trokanas}
+\author[1]{Antonis Kokossis}
+
+\affiliation[1]{organization={School of Chemical Engineering, National Technical University of Athens},
+    addressline={Iroon Polytechneiou 9},
+    city={Zografou, Athens},
+    postcode={15772},
+    country={Greece}}
+
+\cortext[cor1]{Corresponding author}
+
+\begin{abstract}
+Systematic pathway design for bio-based production begins with a search for routes between a host metabolite and a target, and the search is useful only if its edge weights keep it from running through hub metabolites. NICEpath weights KEGG substrate--product pairs by the conserved atom ratio (CAR), but its curated table covers about one third of the pairs, so that most reference pathways from an independent collection cannot be found. This work develops a controlled comparison to establish which ingredient closes the gap. A search whose pair score comes from the curated table, from atom mapping with RXNMapper and, where mapping fails, from a LightGBM regression validated on unseen compounds, is compared with the real PyMiner, NICEpath's own code, FindPrimaryPairs and RetroPath2.0 on identical pathways. Its ranked paths are linked to host feasibility, max--min driving force (MDF) and flux balance analysis (FBA). On 1,044 MetaCyc pathways mapped to KEGG, curated pairs recover 25\,\% of the reference pathways among the 100 shortest paths and the extended score 66\,\% (held-out half, $n=522$; 95\,\% CI 62--70). The comparison is a tie: any atom-mapped pair set performs within 3 points, the learned fill adds nothing measurable beyond atom mapping, and NICEpath's published scores remain better inside its own benchmark (top-1 66\,\% against 40\,\%). A random split inflates a pair classifier from an AUC of 0.88 to 0.994. For 1-butanol in \textit{Escherichia coli}, a host-feasible route exists for 12 of 12 source metabolites. FBA yield is the stoichiometric limit for all of them, whereas MDF identifies the bottleneck of the validated route (3.6~kJ/mol) and a thiolase bypass (17--22~kJ/mol) that a default reaction rule discards. The gain is located in atom mapping, and the benchmark is released for further searchers.
+\end{abstract}
+
+\begin{highlights}
+\item Atom mapping, not learning, closes the coverage gap of conserved-atom pathway search
+\item Controlled comparison with PyMiner, NICEpath, FindPrimaryPairs and RetroPath2.0 ends in a tie
+\item Random-split evaluation inflates pair classifiers; compound-disjoint evaluation is required
+\item Driving force, not FBA yield, separates butanol routes and exposes a thiolase bypass
+\item Reaction choice per edge decides whether a feasible bypass is found
+\end{highlights}
+
+\begin{keywords}
+pathway search \sep retrobiosynthesis \sep KEGG \sep atom mapping \sep conserved atom ratio \sep max--min driving force \sep metabolic engineering \sep benchmarking
+\end{keywords}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusions}
+
+\section*{Code and data availability}
+The code, the numbered experiment scripts (00--27) and all results are available at \todo{repository URL and Zenodo DOI; https://github.com/costasmexis/pathfinder}. NICEpath's Supplementary Tables~S2 and S3 are from \citet{Hafner2021}; the MetaCyc pathways, the verified set and the KndPad database are from the supplement of \citet{Song2022}; iML1515 is from BiGG Models.
+
+\printcredits
+\todo{Contribution roles of the co-authors.}
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Acknowledgements}
+\todo{Funding and grant acknowledgements (the earlier papers acknowledge DEBONAIR, BIOINDUSTRY 4.0 and IBISBA; confirm which apply).}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used AI-assisted tools to help implement the computational experiments and to draft and structure parts of the manuscript. After using these tools, the authors reviewed and edited the code and the content as needed and take full responsibility for the content of the published article.
+
+\bibliographystyle{cas-model2-names}
+\bibliography{refs}
+
+\end{document}
