@@ -1,170 +1,131 @@
-import pandas as pd
 import numpy as np
-import pickle
-import requests
-import re
+import pandas as pd
 import networkx as nx
+from itertools import islice, chain
 from tqdm import tqdm
-from data import Data
-import ast
-from itertools import islice
-from itertools import chain
-from rdkit import Chem
-from rdkit import DataStructs
-from networkx.algorithms.community import greedy_modularity_communities
-import os
+from rdkit import Chem, DataStructs
 
-RPAIRS_COLUMNS = 'RPAIR_main_pred'
+from data import Data
+
+# Column of the pairs table that decides which pairs become graph edges
+# (0 = not a main pair). Can be overridden per Graph instance.
+RPAIRS_COLUMN = 'RPAIR_main_pred'
+
 
 class Graph:
-    def __init__(self, pairs: pd.DataFrame, length=10):
-        self.num_occurences = None # # number of times a metabolite appears on pairs dataset
-        self.G = None # Graph structure
-        self.pairs = pairs
-        self.length = length # length of the shortest path
+    """Compound graph built from KEGG substrate-product pairs.
 
-        self._get_number_of_occurences()
-        self._pairs_preprocessing()
+    Edge attributes
+        mol_weight      relative molecular-weight difference (cofactor edges get
+                        `cofactor_penalty`)
+        smiles_distance 1 - Tanimoto(RDKit fingerprints); used to re-rank paths
+    """
 
-    ''' functions definitions '''
-    # drop rows where RPAIRS_main is 0; keeps only the main pairs
-    def _pairs_preprocessing(self):
-        self.pairs = self.pairs[self.pairs[RPAIRS_COLUMNS] != 0]
-        
-    def _get_number_of_occurences(self):
-        self.num_occurences = pd.DataFrame(pd.DataFrame(pd.concat([self.pairs['source'], self.pairs['target']], axis=0)).value_counts())
-        self.num_occurences.columns = ['num_occurences']
-        self.num_occurences.reset_index(inplace=True)
-        self.num_occurences.columns = ['compound', 'num_occurences']
-    
-    def create_graph(self, data: Data, pairs: pd.DataFrame):
-        self.G = nx.from_pandas_edgelist(self.pairs, source='source', target='target', create_using=nx.Graph()) 
-        self_loops = list(nx.selfloop_edges(self.G))
-        self.G.remove_edges_from(self_loops)
-        print('# nodes:', self.G.number_of_nodes(), "\n# edges:", self.G.number_of_edges())
+    def __init__(self, pairs: pd.DataFrame, length=10, rpairs_column=RPAIRS_COLUMN,
+                 cofactor_penalty=10.0):
+        self.G = None
+        self.length = length                  # number of candidate paths (K)
+        self.rpairs_column = rpairs_column
+        self.cofactor_penalty = cofactor_penalty
+        # rpairs_column=None keeps every pair (use with set_edge_scores for soft weighting)
+        self.pairs = pairs if rpairs_column is None else pairs[pairs[rpairs_column] != 0]
+        self._rxn_index = self._build_reaction_index()
 
-        # set node attributes
-        community_df = self._get_community()
-        for node in tqdm(self.G.nodes()):
-            self.G.nodes[node]['name'] = data.get_compound_by_id(node).name
-            self.G.nodes[node]['mw'] = data.get_compound_by_id(node).mw
-            # self.G.nodes[node]['is_toxic'] = data.get_compound_by_id(node).is_toxic
-            self.G.nodes[node]['is_cofactor'] = data.get_compound_by_id(node).is_cofactor
-            self.G.nodes[node]['num_occurences'] = self.num_occurences[self.num_occurences['compound'] == node]['num_occurences']
-            self.G.nodes[node]['community'] = community_df[community_df['compound'] == node]['community'].values[0]
+    # ------------------------------------------------------------------ build
+    def _build_reaction_index(self) -> dict:
+        """(a, b) -> list of reactions, stored for both orientations."""
+        index = {}
+        for s, t, r in zip(self.pairs['source'], self.pairs['target'], self.pairs['Reaction']):
+            index.setdefault((s, t), []).append(r)
+            index.setdefault((t, s), []).append(r)
+        return index
 
-    # transform the community detection into a DataFrame
-    def _get_community(self) -> pd.DataFrame:
-        communities = self._community_detection()
-        data = [{'community': idx, 'compound': cpd} for idx, community in enumerate(communities) for cpd in community]    
-        return pd.DataFrame(data)
+    def create_graph(self, data: Data, pairs: pd.DataFrame = None):
+        self.G = nx.from_pandas_edgelist(self.pairs, source='source', target='target',
+                                         create_using=nx.Graph())
+        self.G.remove_edges_from(list(nx.selfloop_edges(self.G)))
+        print('# nodes:', self.G.number_of_nodes(), '\n# edges:', self.G.number_of_edges())
+        for node in self.G.nodes():
+            cpd = data.get_compound_by_id(node)
+            self.G.nodes[node]['name'] = cpd.name
+            self.G.nodes[node]['mw'] = cpd.mw
+            self.G.nodes[node]['is_cofactor'] = cpd.is_cofactor
 
-    # create or load saved communities (community detection)
-    def _community_detection(self, weight=None):
-        # check if file exists in folder
-        try:
-            with open('../data/communities.pkl', 'rb') as f:
-                communities = pickle.load(f)
-        except FileNotFoundError:
-            communities = greedy_modularity_communities(self.G, weight=weight)
-            with open('../data/communities.pkl', 'wb') as f:
-                pickle.dump(communities, f)
-        return communities
+    def calculate_edge_mol_weight(self, data: Data):
+        for a, b in tqdm(self.G.edges()):
+            ca, cb = data.get_compound_by_id(a), data.get_compound_by_id(b)
+            if ca.is_cofactor or cb.is_cofactor:
+                self.G.edges[a, b]['mol_weight'] = self.cofactor_penalty
+            else:
+                self.G.edges[a, b]['mol_weight'] = abs(ca.mw - cb.mw) / (ca.mw + cb.mw + 1e-6)
 
+    def set_edge_scores(self, scores: dict, transform: str = 'exp', floor: float = 0.004):
+        """Soft atom-conservation weighting (NICEpath Eqs. 4-6).
+
+        scores: {(a, b): CAR-like score in [0, 1]} for unordered pairs. Edges without a score are
+        removed. Stores the distance as edge attribute 'car_distance'."""
+        import math
+        fn = {'default': lambda s: 1.0 / s, 'sqrt': lambda s: math.sqrt(1.0 / s),
+              'exp': lambda s: math.exp(1.0 / s) / math.e}[transform]
+        drop = []
+        for a, b in self.G.edges():
+            s = scores.get((a, b), scores.get((b, a)))
+            if s is None or s != s:
+                drop.append((a, b))
+            else:
+                self.G.edges[a, b]['car_score'] = float(s)
+                self.G.edges[a, b]['car_distance'] = fn(min(max(float(s), floor), 1.0))
+        self.G.remove_edges_from(drop)
+        self.G.remove_nodes_from([n for n in list(self.G.nodes()) if self.G.degree(n) == 0])
+
+    def calculate_smiles_similarity(self, data: Data):
+        """Stores 1 - Tanimoto similarity as edge attribute 'smiles_distance'."""
+        fps = {}
+        def fp(c):
+            if c not in fps:
+                mol = Chem.MolFromSmiles(data.get_compound_by_id(c).smiles)
+                fps[c] = Chem.RDKFingerprint(mol) if mol is not None else None
+            return fps[c]
+        for a, b in tqdm(self.G.edges()):
+            fa, fb = fp(a), fp(b)
+            d = 1.0 if (fa is None or fb is None) else 1 - DataStructs.FingerprintSimilarity(fa, fb)
+            self.G.edges[a, b]['smiles_distance'] = d
+
+    # ----------------------------------------------------------------- search
     def shortest_simple_paths(self, src, trg, weight=None):
-        return list(islice(nx.shortest_simple_paths(self.G, source=src, target=trg, weight=weight), self.length))
+        return list(islice(nx.shortest_simple_paths(self.G, source=src, target=trg, weight=weight),
+                           self.length))
 
-    # def to check if we are passing from a reaction twice
     def _reaction_doubling(self, path: list) -> bool:
-        rxns_list = []
-        for i in range(len(path)-1):
-            cpd_a = path[i]
-            cpd_b = path[i+1]
-            rxns_list.append(self.pairs[(self.pairs['source'] == cpd_a) & (self.pairs['target'] == cpd_b)]['Reaction'].values)
-            rxns_list.append(self.pairs[(self.pairs['source'] == cpd_b) & (self.pairs['target'] == cpd_a)]['Reaction'].values)
-        
-        rxns_list = [arr for arr in rxns_list if arr.any()]
-        rxns_list = list(chain.from_iterable(rxns_list))
-        return len(rxns_list) != len(set(rxns_list))
-    
-    def constrained_shortest_path(self, src, trg, weight=None, rxn_doubling=True):
+        """True if the same reaction is used for two different steps of the path."""
+        rxns = list(chain.from_iterable(self.get_reaction_by_compounds(a, b)
+                                        for a, b in zip(path[:-1], path[1:])))
+        return len(rxns) != len(set(rxns))
+
+    def constrained_shortest_path(self, src, trg, weight=None, rxn_doubling=True, rerank='smiles'):
+        """K shortest paths; re-ranked by summed smiles_distance (rerank='smiles') or kept in the
+        order of the primary weight (rerank=None).
+
+        Returns (paths, ranking): `ranking` are indices into `paths`, best first,
+        so the best path is paths[ranking[0]]. ([], []) when no path exists.
+        """
         try:
             paths = self.shortest_simple_paths(src, trg, weight=weight)
         except nx.NetworkXNoPath:
-            print(f'***** No path found between {src} and {trg} *****')
-            return [], None, None
-        
+            return [], []
         if rxn_doubling:
-            paths = [path for path in paths if not self._reaction_doubling(path)]
-        
-        # select path with max smiles similarity
-        # count number of community changes in pathway
-        smiles_sim, comm_changes = [], []
-        for p in paths:
-            if len(p) == 2: 
-                print('***** Path with length 2', p, '*****')
-                continue
-            sum = 0
-            chg = 0  # community changes per path
-            compound_list = p
-            for i in range(len(compound_list)-1):
-                cpd_a = compound_list[i]
-                cpd_b = compound_list[i+1]
-                sum += self.G.edges[(cpd_a, cpd_b)]['smiles_similarity']
-                if self.G.edges[(cpd_a, cpd_b)]['smiles_similarity'] == 0:
-                    sum += self.G.edges[(cpd_b, cpd_a)]['smiles_similarity']
-                if self.G.nodes[cpd_a]['community'] != self.G.nodes[cpd_b]['community']:
-                    chg += 1
+            kept = [p for p in paths if not self._reaction_doubling(p)]
+            paths = kept if kept else paths      # fall back if every path doubles
+        if rerank is None:
+            return paths, list(range(len(paths)))
+        scores = [sum(self.G.edges[a, b]['smiles_distance'] for a, b in zip(p[:-1], p[1:]))
+                  for p in paths]
+        ranking = list(np.argsort(scores, kind='stable'))
+        return paths, ranking
 
-            smiles_sim.append(sum)
-            comm_changes.append(chg)
-
-        try:
-            idx_smi = pd.DataFrame(smiles_sim).sort_values(by=0, ignore_index=False).index.values
-            idx_com = pd.DataFrame(comm_changes).sort_values(by=0, ignore_index=False).index.values
-        except ValueError:
-            idx_smi = None
-            idx_com = None
-        except KeyError:
-            idx_smi = None
-            idx_com = None
-
-        ''' check if no path is found '''
-        if len(paths) == 0:
-            # print(f'***** No path found between {src} and {trg} *****')
-            # if no path is found, re-do constrained shortes path without chekcing for double reactions
-            paths, idx_smi, idx_com = self.constrained_shortest_path(src, trg, weight=weight, rxn_doubling=False)
-
-        return paths, idx_smi, idx_com
-    
-    def calculate_edge_mol_weight(self, data: Data):
-        for edge in tqdm(self.G.edges()):
-            a, b = edge[0], edge[1]
-            if data.get_compound_by_id(a).is_cofactor or data.get_compound_by_id(b).is_cofactor:
-                self.G.edges[(a, b)]['mol_weight'] = 10 # np.inf
-            else:
-                w_a = data.get_compound_by_id(a).mw
-                w_b = data.get_compound_by_id(b).mw
-                w = (np.abs(w_a - w_b) / (w_a + w_b + 1e-6))
-                self.G.edges[(a, b)]['mol_weight'] = w
-
-    def calculate_smiles_similarity(self, data: Data):
-        for edge in tqdm(self.G.edges()):
-            a, b = edge[0], edge[1]
-            smiles1 = data.get_compound_by_id(a).smiles
-            smiles2 = data.get_compound_by_id(b).smiles
-            ms = [Chem.MolFromSmiles(smiles1), Chem.MolFromSmiles(smiles2)]
-            fs = [Chem.RDKFingerprint(x) for x in ms]
-            s = DataStructs.FingerprintSimilarity(fs[0], fs[1])
-            self.G.edges[(a, b)]['smiles_similarity'] = 1-s
-
-    ''' check if a node exist in networkx graph'''
+    # ---------------------------------------------------------------- helpers
     def node_exists(self, node):
         return node in self.G.nodes()
-    
-    ''' get reaction by compounds '''
+
     def get_reaction_by_compounds(self, cpd_a, cpd_b):
-        rxns = self.pairs[(self.pairs['source'] == cpd_a) & (self.pairs['target'] == cpd_b)]['Reaction'].values
-        if len(rxns) == 0:
-            rxns = self.pairs[(self.pairs['source'] == cpd_b) & (self.pairs['target'] == cpd_a)]['Reaction'].values
-        return rxns
+        return self._rxn_index.get((cpd_a, cpd_b), [])

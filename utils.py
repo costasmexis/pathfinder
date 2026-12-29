@@ -6,34 +6,53 @@ from graph import Graph
 from compound import Compound
 from reaction import Reaction
 from data import Data
-import ast
 
-def validate(test_cases: pd.DataFrame, G: Graph, method: str):
-    correct_pathways = []
-    paths = []
-    for row in tqdm(range(len(test_cases))):
-        source = test_cases['source'].iloc[row]
-        target = test_cases['target'].iloc[row]
-        try:
-            pred_path, idx_smi, idx_com = G.constrained_shortest_path(source, target, weight=method)
-            pred_path = pred_path[idx_smi[0]]
-        except nx.NodeNotFound:
-            print(f'***** Node not found for {source} or {target} *****')
-            pred_path, idx_smi, idx_com = [], None, None
-        except TypeError:
-            pass
-        
-        correct_pathways.append((pred_path == test_cases['paths_list'].iloc[row]))
-        paths.append(pred_path)
-    
-    print(f'Correct pathway predictions: {correct_pathways.count(True)}')
-    print(f'Correct pathway predictions (%): {100 * correct_pathways.count(True) / len(correct_pathways)}')
+def reference_ranks(test_cases: pd.DataFrame, G: Graph, weight: str, k: int = 100) -> pd.DataFrame:
+    """NICEpath protocol: rank of the reference pathway among the K shortest paths.
 
-    # return the DataFrame with the resulted pathways and correct or not
-    paths = pd.DataFrame([str(p) for p in paths], columns=['Pathway'])
-    paths['Pathway']  = paths['Pathway'].apply(lambda x: ast.literal_eval(x))
-    paths['Correct'] = correct_pathways
-    return paths
+    Returns one row per test case with
+        rank_primary   1-based rank in the order of the primary weight (NaN = not found)
+        rank_rerank    1-based rank after re-ranking the K paths by smiles_distance
+        status         'ok' | 'node_missing' | 'no_path' | 'not_in_topk'
+    """
+    old_k, G.length = G.length, k
+    rows = []
+    try:
+        for source, target, ref in tqdm(list(zip(test_cases['source'], test_cases['target'],
+                                                 test_cases['paths_list']))):
+            row = dict(source=source, target=target, rank_primary=np.nan, rank_rerank=np.nan)
+            if not (G.node_exists(source) and G.node_exists(target)):
+                row['status'] = 'node_missing'
+            else:
+                paths, ranking = G.constrained_shortest_path(source, target, weight=weight)
+                if not paths:
+                    row['status'] = 'no_path'
+                else:
+                    row['status'] = 'not_in_topk'
+                    if ref in paths:
+                        row['rank_primary'] = paths.index(ref) + 1
+                        row['rank_rerank'] = [paths[i] for i in ranking].index(ref) + 1
+                        row['status'] = 'ok'
+            rows.append(row)
+    finally:
+        G.length = old_k
+    return pd.DataFrame(rows)
+
+
+def summarize_ranks(ranks: pd.Series, ks=(1, 3, 5, 10, 100)) -> dict:
+    """Top-k recovery (%) over ALL test cases (not-found counts as a miss) and median rank."""
+    r = pd.to_numeric(ranks, errors='coerce')
+    out = {f'top{k}': 100 * (r <= k).sum() / len(r) for k in ks}
+    out['median_rank'] = r.median()
+    return out
+
+
+def validate(test_cases: pd.DataFrame, G: Graph, method: str, k: int = 100):
+    """Backwards-compatible wrapper: prints top-k recovery, returns the rank table."""
+    res = reference_ranks(test_cases, G, method, k)
+    for col in ('rank_primary', 'rank_rerank'):
+        print(col, {a: round(b, 1) for a, b in summarize_ranks(res[col]).items()})
+    return res
 
 def create_compound(data: Data, cpds: pd.DataFrame, cofactors: pd.DataFrame):
     for index, row in cpds.iterrows():
@@ -43,9 +62,8 @@ def create_compound(data: Data, cpds: pd.DataFrame, cofactors: pd.DataFrame):
         mw = row['mol_weight']
         smiles = row['SMILES']
         is_cofactor = row['Entry'] in cofactors['Entry'].values
-        is_polymer = row['polymer']
 
-        compound = Compound(entry, name, formula, mw, smiles, is_cofactor, is_polymer)
+        compound = Compound(entry, name, formula, mw, smiles, is_cofactor)
         data.add_element('compound', compound)
     return data
     

@@ -60,7 +60,7 @@ def main():
         stoichiometry = extract_stoichiometry(formula)
         for key, value in stoichiometry.items():
             df.loc[df.index[row], key] = value
-        if 'n' in df['Formula'].iloc[row]: 
+        if re.search(r'\)n|\dn(?![a-z])|\bn\b', df['Formula'].iloc[row]):
             df.loc[df.index[row], 'polymer'] = 1
 
     # dict of chemical elements and their molecular weight
@@ -105,7 +105,7 @@ def main():
     # Col that contains the info if the compound is a polymer or not
     df['polymer'] = 0
     for row in range(len(df)):
-        if 'n' in df['Formula'].iloc[row]: 
+        if re.search(r'\)n|\dn(?![a-z])|\bn\b', df['Formula'].iloc[row]):
             df.loc[df.index[row], 'polymer'] = 1
 
     df.to_csv('data/compounds_final.csv')
@@ -116,18 +116,13 @@ def main():
 
     df['Compound']  = df['Compound'].apply(lambda x: json.loads(x))
 
-    pairs = pd.DataFrame()
-    reacs = []
+    rows, reacs = [], []
     for i, data in enumerate(df['Compound']):
         combinations = list(product(data[0], data[1]))
         reaction = df['Entry'].iloc[i]
-        # Create a list of dictionaries representing each row with the pairs
-        rows = [{'Pairs': '_'.join(pair)} for pair in combinations]
-        
-        for j in range(len(combinations)):reacs.append(reaction)
-
-        # Append each row to the pairs DataFrame
-        pairs = pairs.append(rows, ignore_index=True)
+        rows.extend({'Pairs': '_'.join(pair)} for pair in combinations)
+        reacs.extend([reaction] * len(combinations))
+    pairs = pd.DataFrame(rows)
 
     pairs['source'] = pairs['Pairs'].apply(lambda x: x.split('_')[0])
     pairs['target'] = pairs['Pairs'].apply(lambda x: x.split('_')[1])

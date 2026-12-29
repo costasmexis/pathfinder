@@ -17,8 +17,7 @@ class Pathway:
         self.weight = 'mol_weight'
         
         self.pred_paths = None
-        self.idx_smi = None
-        self.idx_com = None
+        self.idx_smi = None   # ranking of pred_paths, best first
 
         # Store signle paths (compound form, reaction form)
         self.path_compound = None
@@ -35,8 +34,9 @@ class Pathway:
         self.target = target
         self.graph = graph
 
-    def get_pathway(self):
-        self.pred_paths, self.idx_smi, self.idx_com = self.graph.constrained_shortest_path(self.source, self.target, weight=self.weight)
+    def get_pathway(self, rerank='smiles'):
+        self.pred_paths, self.idx_smi = self.graph.constrained_shortest_path(
+            self.source, self.target, weight=self.weight, rerank=rerank)
 
     def print_pathway(self, with_reactions=False, to_bigg=False):
         print(f'Pathway from {self.source} to {self.target}:')
@@ -113,78 +113,68 @@ class Pathway:
         try:
             return re.search(r'/models/universal/reactions/([^"]+)', response.text).group(1)
         except AttributeError:
-            return 'Not found'    
-        product_list = []
-        
-    ''' Select reactions for a pathway when multiple reactions for each step are proposed '''
-    def select_reactions(self, data: Data, cobra_model: Microorganism, verbose=False) -> list:
+            return 'Not found'
+
+    @staticmethod
+    def _orient(reaction, compound):
+        """Split a KEGG reaction into (reactants, products, arrow) so that `compound`
+        (the pathway metabolite entering the step) is on the reactant side.
+        arrow is '-->' if that is the written direction, '<--' if it is reversed."""
+        left, right = reaction.compounds[0], reaction.compounds[1]
+        if compound in left:
+            return left, right, '-->'
+        if compound in right:
+            return right, left, '<--'
+        return None, None, None
+
+    ''' Select one reaction per pathway step. Every candidate is tried in order; the first
+        whose reactants are all available (host metabolites or products of earlier
+        selected steps) is kept, together with its direction along the pathway flow. '''
+    def select_reactions(self, data: Data, cobra_model: Microorganism, verbose=False) -> None:
         self.selected_pathway_reactions = []
-
-        # Get available metabolites in the host microorganism
+        self.direction = []
         self._update_cobra_kegg_mets(cobra_model)
+        available = set(self.cobra_kegg_mets)
 
-        product_list = []
-        j = 0
-        for r in self.path_reactions:
-            for r_i in r:
-                # Check the part of reeaction that has the src metabolite and set it as the reactants part
-                if self.path_compound[j] in data.reactions[r_i].compounds[0]:
-                    products = data.reactions[r_i].compounds[1]
-                    reactants = data.reactions[r_i].compounds[0]
-                elif self.path_compound[j] in data.reactions[r_i].compounds[1]:
-                    products = data.reactions[r_i].compounds[0]
-                    reactants = data.reactions[r_i].compounds[1]
-                else:
-                    return 'Error: metabolite not found in reaction'
-                
-                # Update products list
-                for p_i in products:
-                    product_list.append(p_i)
-                # keep only unique elements in the product_list
-                product_list = list(set(product_list))
-
+        for j, candidates in enumerate(self.path_reactions):
+            chosen = None
+            for r_i in candidates:
+                reactants, products, arrow = self._orient(data.reactions[r_i], self.path_compound[j])
+                if reactants is None:
+                    continue
                 if verbose:
-                    print(f'Reaction {r_i}, {data.reactions[r_i].equation}')
-                    print(f'Pathway compound: {self.path_compound[j]}')
-                    print(f'Products: {products}')
-                    print(f'Reactants: {reactants}')
-                    print(f'Product list: {product_list}')
-
-                # Check if the reactans are in the cobra_kegg_mets or in product_list
-                is_available = False
-                for r_j in reactants:
-                    if r_j in self.cobra_kegg_mets or r_j in product_list:
-                        is_available = True
-                        continue
-                    else:
-                        is_available = False
-                        break
-
-                if is_available:
-                    self.selected_pathway_reactions.append(r_i)
+                    print(f'Step {j}: {r_i} {data.reactions[r_i].equation} reactants={reactants}')
+                if all(c in available for c in reactants):
+                    chosen = (r_i, products, arrow)
                     break
-                else:
-                    break
+            if chosen is None:
+                raise ValueError(f'No feasible reaction for step {j} '
+                                 f'({self.path_compound[j]} -> {self.path_compound[j+1]})')
+            r_i, products, arrow = chosen
+            self.selected_pathway_reactions.append(r_i)
+            self.direction.append(arrow)
+            available.update(products)
 
-                print()
-            
-            j += 1
+    def find_feasible_pathway(self, data: Data, cobra_model: Microorganism, verbose=False) -> int:
+        """Walk the ranked candidate paths and keep the first one whose every step can be
+        realised in the host (see select_reactions). Returns its position in the ranking,
+        or raises ValueError if none of the candidates is feasible."""
+        for pos, idx in enumerate(self.idx_smi):
+            self.single_pathway(self.pred_paths[idx])
+            try:
+                self.select_reactions(data, cobra_model, verbose=verbose)
+                return pos
+            except ValueError:
+                continue
+        raise ValueError(f'No host-feasible pathway among {len(self.pred_paths)} candidates')
 
-            if verbose:
-                print(f"The selected pathway reactions are: {self.selected_pathway_reactions}")        
-        
-        if(len(self.selected_pathway_reactions) == len(self.path_reactions)):
-            pass
-        else:
-            raise ValueError('Error! Did not selected reactions')
-        
     def _str_map(self, string, df: pd.DataFrame, arrow: str, col = 'metabolites') -> str:
-        # Replace <=> with --> in string
+        # Replace <=> with the chosen arrow in string
         string = string.replace('<=>', arrow)
         for i in range(len(df)):
             string = string.replace(df.iloc[i]['kegg'], df.iloc[i][col])
         return string
-    
+
     ''' Save reactions to add to GEM to file '''
     def _reactions_to_file(self, EQS: list, filename: str) -> None:
         df = pd.DataFrame()
@@ -192,45 +182,19 @@ class Pathway:
         df['Equation'] = EQS
         df.to_csv(filename, index=False)
 
-    ''' Prints the reactions to add to GEM in wanted form'''
+    ''' Equations to add to the GEM, oriented along the pathway flow '''
     def reactions_add_gem(self, data: Data, cobra_model: Microorganism, col = 'metabolites', save=False) -> list:
-        self._get_reactions_direction(data, cobra_model)
+        # map KEGG ids only to cytosolic metabolites that actually have a KEGG annotation
+        mets = cobra_model.metabolites_df
+        mets = mets[(mets['compartment'] == 'c') & (mets['kegg'] != 'NA')].drop_duplicates('kegg')
         EQS = []
-        for i, rxn in enumerate(self.selected_pathway_reactions):
-            equation = data.reactions[rxn].equation
-            arrow = self.direction[i]
-            equation = self._str_map(equation, cobra_model.metabolites_df, arrow, col)
+        for rxn, arrow in zip(self.selected_pathway_reactions, self.direction):
+            equation = self._str_map(data.reactions[rxn].equation, mets, arrow, col)
             EQS.append(equation)
-        
         if save:
             filename = f'../results/{self.source}_{self.target}_{col}_reactions.csv'
             self._reactions_to_file(EQS, filename)
         return EQS
 
-    ''' Updates self.direction with the correct direction for every reaction to be added to microorganism'''
-    def _get_reactions_direction(self, data: Data, cobra_model: Microorganism) -> None:
-        available_metabolites = cobra_model.metabolites_df['kegg'].values.tolist()
-        for r in self.selected_pathway_reactions:
-            reactants = data.reactions[r].compounds[0]
-            products = data.reactions[r].compounds[1]
-
-            right_arrow = (all([p in available_metabolites for p in reactants]))
-            left_arrow = (all([p in available_metabolites for p in products]))
-
-            if right_arrow: self.direction.append('-->')
-            elif left_arrow: self.direction.append('<--')
-            else: 
-                raise ValueError('Error! Not able to set reaction direction')
-                
-            if right_arrow:
-                for p in products:
-                    available_metabolites.append(p)
-            elif left_arrow:
-                for p in reactants:
-                    available_metabolites.append(p)
-            else:
-                raise ValueError('Error! Not able to set reaction direction')
-                
-            
     def __str__(self):
         return f'Pathway from {self.source} to {self.target}'
