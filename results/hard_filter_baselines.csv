@@ -1,0 +1,7 @@
+config,ranking,nodes,edges,not_found,top1,top3,top5,top10,top100,median_rank
+curated,rank_primary,4842,5109,11,60.0,78.0,78.0,78.0,78.0,1.0
+curated,rank_rerank,4842,5109,11,62.0,76.0,76.0,76.0,78.0,1.0
+curated+RF,rank_primary,7997,11783,14,42.0,58.0,64.0,70.0,72.0,1.0
+curated+RF,rank_rerank,7997,11783,14,46.0,70.0,70.0,70.0,72.0,1.0
+all pairs,rank_primary,8591,30026,11,36.0,64.0,70.0,76.0,78.0,2.0
+all pairs,rank_rerank,8591,30026,11,42.0,74.0,74.0,74.0,78.0,1.0
