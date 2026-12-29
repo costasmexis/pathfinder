@@ -1,0 +1,24 @@
+{"idx": 126, "entry": "003_PWY-5698_001", "path": ["C02350", "C00499", "C02091", "C00603"], "status": "ok", "secs": 798, "scope_rows": 25, "solved": true, "log": ""}
+{"idx": 220, "entry": "003_PWY-6914_001", "path": ["C00509", "C18023", "C18024", "C18053"], "status": "ok", "secs": 498, "scope_rows": 0, "solved": false, "log": "ERROR:rpTool:RetroPath2.0 has not found any results\nERROR:rpTool:list index out of range\nERROR:root:Empty results\n"}
+{"idx": 201, "entry": "003_PWY-6739_001", "path": ["C00137", "C03365", "C01295", "C03844"], "status": "ok", "secs": 505, "scope_rows": 2, "solved": true, "log": ""}
+{"idx": 36, "entry": "003_P142-PWY_001", "path": ["C00022", "C00024", "C00227", "C00033"], "status": "ok", "secs": 1366, "scope_rows": 0, "solved": false, "log": "ERROR:rpTool:RetroPath2.0 does not have sufficient memory to continue\nERROR:root:Empty results\n"}
+{"idx": 2, "entry": "003_ARABCAT-PWY_001", "path": ["C00259", "C00508", "C01101", "C00231"], "status": "ok", "secs": 1426, "scope_rows": 77, "solved": true, "log": ""}
+{"idx": 8, "entry": "003_COBALSYN-PWY_002", "path": ["C03114", "C04778", "C21153", "C00194"], "status": "ok", "secs": 391, "scope_rows": 0, "solved": false, "log": "ERROR:rpTool:RetroPath2.0 has not found any results\nERROR:rpTool:list index out of range\nERROR:root:Empty results\n"}
+{"idx": 106, "entry": "003_PWY-5397_001", "path": ["C06098", "C20894", "C19730", "C08588"], "status": "ok", "secs": 519, "scope_rows": 8, "solved": true, "log": ""}
+{"idx": 84, "entry": "003_PWY-5098_001", "path": ["C05306", "C02139", "C18021", "C18064"], "status": "ok", "secs": 334, "scope_rows": 1, "solved": true, "log": ""}
+{"idx": 325, "entry": "003_PWY66-374_002", "path": ["C00219", "C00427", "C00584", "C04707"], "status": "ok", "secs": 1133, "scope_rows": 0, "solved": false, "log": "ERROR:rpTool:RetroPath2.0 has not found any results\nERROR:rpTool:list index out of range\nERROR:root:Empty results\n"}
+{"idx": 99, "entry": "003_PWY-5315_001", "path": ["C00134", "C02723", "C10974", "C06178"], "status": "ok", "secs": 315, "scope_rows": 3, "solved": true, "log": ""}
+{"idx": 206, "entry": "003_PWY-6834_001", "path": ["C00062", "C00179", "C20560", "C00315"], "status": "ok", "secs": 1001, "scope_rows": 12, "solved": true, "log": ""}
+{"idx": 244, "entry": "003_PWY-7153_002", "path": ["C00111", "C20644", "C12115", "C20799"], "status": "ok", "secs": 611, "scope_rows": 0, "solved": false, "log": "ERROR:rpTool:RetroPath2.0 has not found any results\nERROR:rpTool:list index out of range\nERROR:root:Empty results\n"}
+{"idx": 337, "entry": "003_TRPIAACAT-PWY_001", "path": ["C00078", "C00331", "C00637", "C00954"], "status": "ok", "secs": 1568, "scope_rows": 37, "solved": true, "log": ""}
+{"idx": 12, "entry": "003_CYSTEINE-DEG-PWY_001", "path": ["C00097", "C00606", "C05527", "C00022"], "status": "ok", "secs": 1591, "scope_rows": 70, "solved": true, "log": ""}
+{"idx": 299, "entry": "003_PWY-7958_001", "path": ["C00341", "C21837", "C21840", "C21975"], "status": "ok", "secs": 404, "scope_rows": 0, "solved": false, "log": "ERROR:rpTool:RetroPath2.0 has not found any results\nERROR:rpTool:list index out of range\nERROR:root:Empty results\n"}
+{"idx": 297, "entry": "003_PWY-7870_003", "path": ["C00065", "C00979", "C05824", "C00097"], "status": "ok", "secs": 875, "scope_rows": 16, "solved": true, "log": ""}
+{"idx": 326, "entry": "003_PWY66-375_001", "path": ["C00219", "C05356", "C00909", "C02165"], "status": "ok", "secs": 476, "scope_rows": 7, "solved": true, "log": ""}
+{"idx": 335, "entry": "003_TOLUENE-DEG-CATECHOL-PWY_001", "path": ["C01455", "C00556", "C00261", "C00180"], "status": "ok", "secs": 1210, "scope_rows": 11, "solved": true, "log": ""}
+{"idx": 23, "entry": "003_IDNCAT-PWY_001", "path": ["C00770", "C01062", "C00257", "C00345"], "status": "ok", "secs": 399, "scope_rows": 11, "solved": true, "log": ""}
+{"idx": 234, "entry": "003_PWY-7091_001", "status": "no_inchi"}
+{"idx": 212, "entry": "003_PWY-6891_005", "path": ["C00037", "C15809", "C20246", "C20247"], "status": "ok", "secs": 371, "scope_rows": 0, "solved": false, "log": "ERROR:rpTool:RetroPath2.0 has not found any results\nERROR:rpTool:list index out of range\nERROR:root:Empty results\n"}
+{"idx": 25, "entry": "003_KETOGLUCONMET-PWY_003", "path": ["C02780", "C01062", "C00257", "C00345"], "status": "ok", "secs": 390, "scope_rows": 35, "solved": true, "log": ""}
+{"idx": 189, "entry": "003_PWY-6580_001", "path": ["C00092", "C04006", "C04549", "C01194"], "status": "ok", "secs": 328, "scope_rows": 0, "solved": false, "log": "ERROR:rpTool:RetroPath2.0 has not found any results\nERROR:rpTool:list index out of range\nERROR:root:Empty results\n"}
+{"idx": 245, "entry": "003_PWY-7173_001", "path": ["C00389", "C05623", "C12667", "C12668"], "status": "ok", "secs": 738, "scope_rows": 0, "solved": false, "log": "ERROR:rpTool:RetroPath2.0 has not found any results\nERROR:rpTool:list index out of range\nERROR:root:Empty results\n"}

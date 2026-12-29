@@ -2,7 +2,7 @@
 (CAR, Hafner & Hatzimanikatis 2021, Eqs. 1-3) for every reactant-product pair.
 
 Run in the `pf-map` environment (needs rxnmapper):
-    ~/miniconda3/envs/pf-map/bin/python experiments/05_atom_map_car.py [max_reactions]
+    ~/miniconda3/envs/pf-map/bin/python experiments/05_atom_map_car.py [max_reactions] [--second-pass] [--kndpad]
 Output: results/atom_mapped_pairs.csv  (one row per reaction x reactant x product)
 """
 import os, sys, json, time
@@ -11,7 +11,8 @@ from rdkit import Chem, RDLogger
 RDLogger.DisableLog('rdApp.*')
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-OUT = os.path.join(ROOT, 'results', 'atom_mapped_pairs_second_pass.csv' if '--second-pass' in sys.argv else 'atom_mapped_pairs.csv')
+KNDPAD = '--kndpad' in sys.argv       # map the KndPad reactions of PyMiner's S1 table (KEGG + Rhea + MetaCyc) instead of KEGG's
+OUT = os.path.join(ROOT, 'results', ('kndpad_' if KNDPAD else '') + ('atom_mapped_pairs_second_pass.csv' if '--second-pass' in sys.argv else 'atom_mapped_pairs.csv'))
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 MAX_RX = int(ARGS[0]) if ARGS else None
 SECOND_PASS = '--second-pass' in sys.argv      # reactions skipped by the strict filter: allow '*' and up to 8 copies
@@ -88,9 +89,13 @@ def pairs_from_mapped(mapped, rid, rids, pids):
 
 def main():
     from rxnmapper import RXNMapper
-    rx = pd.read_csv(os.path.join(ROOT, 'data', 'reactions_final.csv'), index_col=0)
-    done = set(pd.read_csv(os.path.join(ROOT, 'results', 'atom_mapped_pairs.csv'), usecols=['reaction']).reaction) \
-        if SECOND_PASS else set()
+    if KNDPAD:
+        rx = pd.read_excel(os.path.join(ROOT, 'data', 'external', 'pyminer_S1_table.xlsx'), 'Reaction (KndPad)', dtype=str)
+        first_pass = os.path.join(ROOT, 'results', 'kndpad_atom_mapped_pairs.csv')
+    else:
+        rx = pd.read_csv(os.path.join(ROOT, 'data', 'reactions_final.csv'), index_col=0)
+        first_pass = os.path.join(ROOT, 'results', 'atom_mapped_pairs.csv')
+    done = set(pd.read_csv(first_pass, usecols=['reaction']).reaction) if SECOND_PASS else set()
     jobs = []
     for _, row in rx.iterrows():
         if row['Entry'] in done:

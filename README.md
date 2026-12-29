@@ -37,7 +37,7 @@ Two ways to identify main pairs exist, and each has a limit:
 - **KEGG's curated "main" RPAIR labels.** Curation stopped in 2016, so they cover only part of KEGG, and real pathways sometimes use pairs KEGG labels "not main": 30 of the 285 edges (10.5%) in the 50 reference pathways used below.
 - **A continuous score, CAR** (NICEpath, Hafner & Hatzimanikatis 2021): `CAR = [(CARr + CARp)/2] · (1 − |CARr − CARp|)`, turned into an edge distance (`1/CAR`, `√(1/CAR)` or `e^(1/CAR)/e`). It needs an atom-to-atom mapping of each reaction, which exists in NICEpath's table for only **10,740 of the 31,440** unordered KEGG pairs.
 
-pathfinder keeps the soft CAR weighting, fills in the missing pair scores (atom mapping, then a learned model), and connects the resulting search to host feasibility, thermodynamics and yield. A case study designs routes to 1-butanol in *E. coli*.
+pathfinder keeps the soft CAR weighting, fills in the missing pair scores (atom mapping, then a learned model), and connects the resulting search to host feasibility, thermodynamics and yield. A case study designs routes to 1-butanol in *E. coli*. The repository also compares the result with the other published pathway searchers (NICEpath, PyMiner, FindPrimaryPairs, RetroPath2.0) on the same reference pathways, tests the scores on a database that goes beyond KEGG, and checks a known thiolase bypass for butanol (sections 5.6–5.8).
 
 ---
 
@@ -52,7 +52,11 @@ pathfinder keeps the soft CAR weighting, fills in the missing pair scores (atom 
 | Is a learned pair score honest? | Under compound-disjoint cross-validation a LightGBM main-pair classifier reaches AUC 0.939; a fingerprint Random Forest evaluated the same way reaches 0.882, and 0.994 under a random split, which shows that random-split numbers are inflated by duplicate pairs and shared compounds. |
 | Does it work end to end? | For 12 butanol source metabolites, a host-feasible pathway exists in iML1515 for all 12 (11 also thermodynamically feasible) and for 8/12 in the small `e_coli_core` model. The experimentally validated route (thiolase, hbd, crt, ter, adhE2) ranks 7th–11th and its MDF is 3.6 kJ/mol, bottlenecked at thiolase. |
 | Does FBA rank pathways? | No. Every feasible butanol pathway reaches the stoichiometric maximum, 1 mol/mol glucose = 0.41 g/g, so FBA only confirms host feasibility; MDF, step count and heterologous enzymes separate pathways. |
-| What is *not* shown? | Superiority over NICEpath on NICEpath's own benchmark; a yield advantage of one pathway over another; anything about chemistry outside KEGG. |
+| How does it compare with other pathway searchers? | On the MetaCyc-KEGG test half (n = 522), top-100 recovery is 66% for pathfinder, 65% for PyMiner (the real tool, run on the same pathways), 50% for FindPrimaryPairs pairs with CAR weights, 26% for NICEpath as published and 20% for a hard KEGG main-pair filter. pathfinder and PyMiner are indistinguishable at top-10 and top-100 (differences within ±3 points); on NICEpath's own 50 pathways NICEpath's published scores are better (top-1 66% against 40%). Section 5.6. |
+| Which part of the extended score does the work? | Atom mapping. NICEpath's own code with RXNMapper CAR values added for the pairs it lacks gives the same MetaCyc numbers as the full hybrid score (top-1/10/100 = 23.6/58.8/66.3 against 23.8/57.5/66.3; paired differences within ±2 points). The learned fill helps only on the 18-pathway PyMiner set (+22 points top-1, 95% CI 6–44). |
+| Does it reach beyond KEGG? | Partly. On the merged KEGG + Rhea + MetaCyc reaction database of PyMiner (KndPad), atom-mapped CAR recovers 60% of the 1,166 KEGG-mappable MetaCyc pathways with KEGG-linked reactions; for the 1,646 pathways with non-KEGG compounds, adding Rhea reactions lifts recovery only from 5.9% to 10.2%, because most of their reactions are in no database but MetaCyc. Section 5.7. |
+| Does thermodynamics expose better routes than the known one? | For 1-butanol from acetyl-CoA the search ranks a thiolase-bypass through malonyl-CoA 29th of 1,424 candidates (thiolase routes: 8th–10th). With the ATP-driven carboxylase its MDF is 17–22 kJ/mol against 3.6 kJ/mol for the thiolase route with the same downstream steps; the default reaction choice picks a wrong reaction for that step and rejects the route (MDF −1.7). This is a retrospective check against a published design (Lan & Liao 2012), not a new discovery. Section 5.8. |
+| What is *not* shown? | Superiority over PyMiner or over NICEpath's published scores on NICEpath's own benchmark; a yield advantage of one pathway over another; a benefit of the learned score over atom mapping on MetaCyc; any experimental validation. |
 
 ---
 
@@ -92,7 +96,9 @@ K shortest simple paths (Yen's algorithm, K = 100 in the experiments) on the edg
 
 ### 3.4 Reaction selection and host integration
 
-For each step of a path (consecutive compounds *a*, *b*) the candidate KEGG reactions are those whose reaction pairs include (*a*, *b*). `Pathway.select_reactions` tries **all** candidates per step. A candidate is accepted if its direction can be chosen so that every substrate is available, where *available* means a metabolite of the host model (matched through KEGG annotation, cytosol only) or a product of an earlier step. The chosen direction (along the pathway flow) is stored; an infeasible step raises an error. `Pathway.find_feasible_pathway` walks the ranked paths until one is feasible. Host models: BiGG `e_coli_core` (95 reactions; 42 with a KEGG annotation) and iML1515 (2,712 reactions).
+For each step of a path (consecutive compounds *a*, *b*) the candidate KEGG reactions are those whose reaction pairs include (*a*, *b*). `Pathway.select_reactions` tries **all** candidates per step. A candidate is accepted if its direction can be chosen so that every substrate is available, where *available* means a metabolite of the host model (matched through its KEGG annotation, any compartment) or a product of an earlier step. The chosen direction (along the pathway flow) is stored; an infeasible step raises an error. `Pathway.find_feasible_pathway` walks the ranked paths until one is feasible. A model metabolite can carry several KEGG identifiers (bicarbonate in iML1515 is C01353 and C00288); all of them are used for the availability test.
+
+An edge can be realised by several reactions with different energetics: acetyl-CoA → malonyl-CoA is either a carboxylation without ATP (R00233, the reverse of malonyl-CoA decarboxylase, ΔG'° +13 kJ/mol) or ATP-driven acetyl-CoA carboxylase (R00742). The default rule takes the first listed candidate whose substrates are available. `select_reactions(prefer_host=True)` tries reactions that the host model already carries first; it is off by default because for crotonoyl-CoA → butanoyl-CoA it would choose the host's FAD-dependent acyl-CoA dehydrogenase run in reverse instead of the NADH-dependent trans-enoyl-CoA reductase (*ter*) that the validated butanol route needs. `experiments/22_design_thermo.py` evaluates the alternatives of a step explicitly (section 5.8). Host models: BiGG `e_coli_core` (95 reactions; 42 with a KEGG annotation) and iML1515 (2,712 reactions).
 
 ### 3.5 Thermodynamics
 
@@ -115,6 +121,8 @@ For each step of a path (consecutive compounds *a*, *b*) the candidate KEGG reac
 | **PyMiner-18** | 18 | PyMiner's experimentally verified pathways (2 of its 20 could not be mapped) | Yes |
 
 A **ceiling** per graph is the share of reference pathways whose every edge exists in it. The curated-pairs-only graph has a ceiling of 27.8% on MetaCyc-KEGG and 11.1% on PyMiner-18; the graph with all scored pairs has 80.9% and 50%. Coverage, not scoring, therefore bounds what curated pairs alone can recover.
+
+**Comparison protocol.** Every method in section 5.6 is scored on the same reference pathways by the same measure, the rank of the reference among the returned paths. Methods that return an unordered list (PyMiner) get the expected rank under random order among equal-length pathways; a reference that is not returned is a miss. Differences between methods are paired bootstrap intervals over pathways (2,000 resamples).
 
 **Selection and splits.** The score variant was chosen on a *dev half* of MetaCyc-KEGG (522 pathways, seed 0) by mean reciprocal rank and reported on the other half (522, "test"). NICEpath-50 and PyMiner-18 were never used for selection. Intervals are bootstrap 95% over pathways.
 
@@ -203,6 +211,95 @@ The first host-feasible pathway sits at a median rank of ~12 of the K candidates
 
 **Yield.** Every kept pathway that carries flux reaches 1.00 mol/mol = 0.411 g/g = 66.7% carbon yield, aerobic and anaerobic, which equals the theoretical maximum of Shen et al. (0.41 g/g, of which they reached 88%). With growth forced to ≥ 10% of the wild-type optimum: 0.98–0.99 mol/mol anaerobic and 0.93–0.94 aerobic in iML1515. In `e_coli_core`, two sources (succinate, succinyl-CoA) reach only 0.81 mol/mol. A single yield for all pathways means FBA is a feasibility check here, not a ranking criterion.
 
+### 5.6 Comparison with other pathway searchers
+
+All methods were run on the same reference pathways with the same measure (rank of the reference among the returned paths). What was run:
+
+| Method | How it was run |
+|---|---|
+| **NICEpath** (Hafner & Hatzimanikatis 2021) | The authors' code (commit 5913bae) executed unchanged on their Supplementary Table S2. It reproduces their published top-1…top-100 on NICEpath-50 (66/82/88/88/96 with their default distance, 74/86/90/92/94 with the exponential one). |
+| **NICEpath + RXNMapper CAR** | The same code and table, with one row added for every pair that S2 lacks and RXNMapper can score (`experiments/17`). |
+| **KEGG main-pair filter** | Hard filter: only pairs KEGG labels "main", unit edge weights (hop count). |
+| **FindPrimaryPairs** (Steffensen et al. 2018) | PSAMM 1.2.1 `predict_compound_pairs_iterated` on the reaction formulas of 9,444 of the 10,745 KEGG reactions (1,301 have formulas it cannot parse): 15,356 pairs. Used as a hop-count graph and with a CAR computed from the heavy atoms it transfers (`experiments/18`). |
+| **PyMiner** (Song et al. 2022) | The tool itself (github.com/CC-SXF/PyMiner), KEGG network, `searchPathway` with a maximum length equal to the reference's number of steps, at its pair thresholds 0.1 and 1.0, 120 s and 200,000 pathways per query (`experiments/20`). It returns all pathways up to that length with no score, so the reference's rank is its expected position under random order among pathways of equal length (n shorter + (n equal + 1)/2); a reference that is not returned is a miss. 74 of 1,044 queries (7%) hit the time limit, so its recall is a lower bound. |
+| **PyMiner pair sets, graph emulation** | PyMiner's published pair sets (RDT atom mapping, Dice threshold) as unit-weight graphs searched with the same K-shortest-path code as every other row (`experiments/19`). It matches the real tool at top-10 and top-100 within 1 point, which validates the emulation. |
+| **RetroPath2.0** (Delépine et al. 2018) | Docker image `brsynth/retropath2:standalone`, RetroRules rr02 retro rules of diameter 12–16, no network; run on a sample, see below. |
+
+**MetaCyc-KEGG test half (n = 522; top-k in %, 95% bootstrap CI of top-100)**
+
+| Method | top-1 | top-10 | top-100 | top-100, 95% CI | found at all |
+|---|---|---|---|---|---|
+| **pathfinder, hybrid score** | 23.8 | 57.5 | **66.3** | 62.3–70.5 | 66.3 |
+| NICEpath code + RXNMapper CAR | 23.6 | 58.8 | 66.3 | 62.1–70.3 | 66.3 |
+| PyMiner pair set (t = 1.0), hop count | 23.8 | 57.9 | 65.1 | 60.9–69.2 | 65.1 |
+| PyMiner, real tool (t = 1.0) | 19.0 | 57.9 | 64.8 | 60.5–68.8 | 67.6 |
+| PyMiner, real tool (t = 0.1) | 17.6 | 51.7 | 57.1 | 53.1–61.3 | 59.0 |
+| FindPrimaryPairs pairs, 1/CAR | 19.9 | 44.1 | 50.0 | 46.0–54.4 | 50.0 |
+| FindPrimaryPairs pairs, hop count | 4.4 | 22.8 | 37.9 | 33.9–42.1 | 37.9 |
+| NICEpath as published | 10.9 | 23.2 | 25.7 | 22.0–29.3 | 25.7 |
+| KEGG main pairs (S2 labels), hop count | 8.0 | 17.4 | 19.5 | 16.3–23.0 | 19.5 |
+
+Paired bootstrap, pathfinder minus the other method (percentage points, 95% CI; `results/method_comparison_paired.csv`): top-100 against NICEpath as published +40.6 (36.2–45.0), against the KEGG main-pair filter +46.7 (42.3–51.0), against FindPrimaryPairs with CAR +16.3 (12.6–20.1), against the real PyMiner at t = 1.0 +1.5 (−1.1–4.4), against NICEpath + RXNMapper 0.0 (−1.7–1.9). At top-1 pathfinder is 4.8 points above the real PyMiner (1.9–7.7), which cannot order pathways of equal length.
+
+**The two small benchmarks (n = 50 and n = 18; top-1 / top-10 / top-100 in %)**
+
+| Method | NICEpath-50 | PyMiner-18 |
+|---|---|---|
+| NICEpath as published | **66 / 88 / 96** | 11 / 11 / 11 |
+| NICEpath code + RXNMapper CAR | 46 / 84 / 96 | 17 / 28 / 28 |
+| pathfinder, hybrid score | 40 / 82 / 88 | **39 / 50 / 50** |
+| PyMiner, real tool (t = 0.1) | 32 / 74 / 82 | 39 / 44 / 50 |
+| PyMiner, real tool (t = 1.0) | 24 / 66 / 80 | 39 / 44 / 50 |
+| KEGG main pairs (S2 labels), hop count | 52 / 70 / 78 | 11 / 11 / 11 |
+| FindPrimaryPairs pairs, 1/CAR | 20 / 54 / 60 | 33 / 33 / 39 |
+
+**What this shows**
+
+- **Atom mapping is what fixes NICEpath's coverage.** Any atom-mapped pair set (RXNMapper CAR inside NICEpath's code, PyMiner's RDT-based sets, the hybrid score) lifts MetaCyc top-100 from 26% to 65–66%; the three agree within 2 points. FindPrimaryPairs, which needs only formulas, reaches 50% (ceiling 59.6% against 80.9%).
+- **Weights add little once the pair set is good.** PyMiner's pair sets with plain hop counts match the weighted hybrid at top-1, top-10 and top-100 (differences 0.0, −0.4, +1.1 points). Soft CAR weights help where curated CAR exists: NICEpath-50 top-1 is 52% with a hard main-pair filter and hop counts (60% with molecular-weight edge weights, section 5.1) and 64–72% with curated CAR weights.
+- **The learned fill is not needed on MetaCyc.** NICEpath's code with RXNMapper CAR alone equals the hybrid within ±2 points (hybrid minus mapped: top-1 +0.4 (−0.6–1.3), top-10 0.0 (−1.5–1.5), top-100 +1.3 (−0.4–3.1)). On PyMiner-18 the fill adds 22 points at every k (6–44; n = 18) because it scores pairs that RXNMapper cannot map.
+- **Extending the table costs precision on the reference set of NICEpath.** Adding RXNMapper rows to NICEpath's table lowers its top-1 on NICEpath-50 by 20 points (−32 to −10, n = 50): new edges compete with curated ones. NICEpath's published scores remain the best choice if the question stays inside the curated part of KEGG.
+- **PyMiner returns short lists** (median 3 pathways per query at t = 1.0, mean 187, none for 91 queries) and recovers the same pathways as a K = 100 list from the graph search; pathfinder additionally orders them.
+
+**RetroPath2.0 (sample of 23 three-step MetaCyc-KEGG pathways).** RetroPath2.0 is a retrosynthesis tool: it expands the target backwards with reaction rules and returns the reachable compounds, not a ranked list. Each query asks it to reach the pathway's first compound from its last within three steps, with 170 KEGG cofactor and co-substrate structures (and the first compound) as the sink (`experiments/24`, `27`). A control (L-lysine → N6-hydroxy-L-lysine, one step) was solved. Results: the first compound was reached in 12 of 23 queries (52%) and the reference chain (same intermediates) was in the scope in 5 of 23 (22%), with a median of 2 chains per solved query; a query took a median of 8.7 minutes (range 5–27) with 12 containers in parallel on a 64-core machine. On the same 23 pathways pathfinder ranks the reference within the top 100 in 20 (87%; top-1 48%), the real PyMiner in 20 (87%; top-1 35%) and NICEpath as published in 5 (22%). Only rules of diameter 12–16 (the most specific ones) were used, and lower diameters were not tried because of the cost: with a sink of the 962 *E. coli* metabolites a single three-step query did not finish in 40 minutes, which is why the sink is small. The rules were derived from databases that contain these reactions. The comparison is coarse: a different output and a different task.
+
+**Is anything new?** A search for earlier work that adds machine atom mapping to NICEpath-type weighted graphs found none; the closest are PyMiner (RDT atom mapping with Dice pair sets) and Heath et al. 2010 (path search on KEGG RPAIR atom mappings). The results above show that this addition is equivalent to PyMiner's approach on MetaCyc-KEGG. What the repository adds is the compound-disjoint evaluation of learned pair scores, a controlled comparison of all of the above on one benchmark, and the link from the ranked paths to host feasibility, thermodynamics and yield (sections 5.5 and 5.8).
+
+### 5.7 Beyond KEGG: Rhea and MetaCyc (`experiments/05 --kndpad`, `25`)
+
+PyMiner's supplement provides a merged database, **KndPad**: 20,237 compounds, 25,514 reactions (9,928 linked to KEGG, 10,574 to Rhea, 3,661 only in MetaCyc) and all 2,812 MetaCyc linear pathways written in its identifiers. RXNMapper mapped 24,586 of the 25,514 reactions (96%). Every pair gets its mapped CAR (largest over the allowed reactions), distance 1/CAR, and the 2,812 reference pathways are ranked among the K = 100 shortest paths. 1,166 pathways consist only of compounds with a KEGG identifier; 1,646 contain at least one compound without one.
+
+| Reactions in the graph | KEGG-mappable pathways (n = 1,166): top-1 / 10 / 100 (ceiling) | Pathways with non-KEGG compounds (n = 1,646): top-1 / 10 / 100 (ceiling) |
+|---|---|---|
+| KEGG-linked (9,928) | 24.4 / 54.1 / 60.1 (77.4) | 2.6 / 5.4 / 5.9 (7.9) |
+| + Rhea (15,569) | 24.3 / 56.2 / 61.9 (81.4) | 4.7 / 9.2 / 10.2 (13.4) |
+| + MetaCyc-only reactions (25,514), upper bound | 26.2 / 64.3 / 72.3 (94.8) | 32.6 / 65.2 / 72.8 (85.0) |
+
+- With KEGG-linked reactions only, the KEGG-mappable pathways reach 60% at top-100, close to the 64–66% obtained in KEGG coordinates, so the mapped score transfers to a second database.
+- Rhea adds few of the reactions that the non-KEGG pathways use: recovery of those pathways rises from 5.9% to 10.2%.
+- The last row is **circular** for this benchmark: the 3,661 MetaCyc-only reactions are in the database because MetaCyc pathways use them. It shows that once the reactions are in the graph the same scoring recovers 73% of non-KEGG pathways, so the limit is reaction coverage, not scoring.
+- ATLASx (predicted reactions beyond all curated databases) was not run: its size (millions of reactions, no experimental support) makes atom mapping with RXNMapper impractical here (about 3.6 reactions/s) and an evaluation against MetaCyc circular.
+
+### 5.8 Design check: a thiolase bypass for butanol (`experiments/21`–`23`)
+
+**Question.** The first step of the CoA-dependent butanol route, 2 acetyl-CoA → acetoacetyl-CoA + CoA, is thermodynamically unfavourable (ΔG'° +25 kJ/mol) and limits the MDF of the validated route (section 5.5). Does the search surface routes that avoid it, and does the MDF module separate them? Lan & Liao (PNAS 109:6018, 2012) avoided the step by driving it with ATP: acetyl-CoA carboxylase makes malonyl-CoA, which condenses with acetyl-CoA (KEGG: C00024 → C00083 via R00742, then C00083 → C00332 via R09527).
+
+**Search.** From acetyl-CoA to 1-butanol (cofactor nodes removed, 1/CAR) there are 1,424 candidate paths (K = 2,000 requested); 462 pass through malonyl-CoA. Both edges exist in the graph. The first host-feasible route through malonyl-CoA (iML1515) is ranked **29th**: acetyl-CoA → malonyl-CoA → acetoacetyl-CoA → (R)-3-hydroxybutanoyl-CoA → crotonoyl-CoA → butanoyl-CoA → butanal → 1-butanol, followed by the (S)- and the non-stereo variants at 30 and 31. The thiolase routes are at ranks 8–10, so the bypass is inside the K = 100 list. (Ranks are positions in the candidate list built by `experiments/21`; routes that differ only in the stereoisomer of 3-hydroxybutanoyl-CoA have equal distances and are ordered arbitrarily, so a rank can differ by one or two from section 5.5, where the validated route is 11th.)
+
+**Thermodynamics (iML1515, same ratio limits as section 3.5).**
+
+| Route (same downstream steps) | Rank | MDF (kJ/mol) | Bottleneck steps |
+|---|---|---|---|
+| Thiolase (R00238) | 8 / 9 / 10 | 3.6 / 3.6 / 3.6 | thiolase, crotonase |
+| Malonyl-CoA, **default reaction choice** (R00233: carboxylation without ATP, ΔG'° +13.1) | 29 / 30 / 31 | −1.7 (infeasible) | the carboxylation |
+| Malonyl-CoA, **ATP-driven acetyl-CoA carboxylase** (R00742; the host's ACCOAC) + R09527 | 29 / 30 / 31 | **19.1 / 22.1 / 17.0** | the condensation (R09527) and the reduction / crotonase steps |
+
+The default rule takes the first listed reaction for the edge acetyl-CoA → malonyl-CoA, which is the wrong one, and the route would be discarded; evaluating the alternatives of each step (`22_design_thermo.py`) recovers it. FBA (`23_design_yield.py`) gives the same yield for both routes, 1.00 mol/mol glucose (0.988 with growth forced to ≥ 10% anaerobic, 0.937 aerobic): the ATP cost is invisible at maximum yield.
+
+**How to read it.** This reproduces a published design principle (an ATP-driven condensation instead of the thiolase) and quantifies its thermodynamic gain; it is **not** a new route. It shows that the search ranks the bypass inside its candidate list and that the MDF module identifies the thiolase as the bottleneck. Caveats: the energetically right reaction for an edge is not chosen automatically; MDF treats CO₂ and bicarbonate as free metabolites between 1 µM and 10 mM and ignores kinetics; the ranks are for one source and one target.
+
+Two fixes came out of this check and do not change any earlier result (all 75 butanol pathways of section 5.5 are identical before and after): host metabolites are matched through all their KEGG identifiers, and `select_reactions` has the `prefer_host` option (section 3.4).
+
 ---
 
 ## 6. Quick start
@@ -262,7 +359,7 @@ For this example the first feasible path is the fourth candidate: acetyl-CoA →
 
 ## 7. Reproducing the experiments
 
-Three conda environments (all Python 3.10, kept separate because of pinned dependencies):
+Five conda environments (all Python 3.10, kept separate because of pinned dependencies):
 
 ```bash
 # main environment: pins in requirements.txt
@@ -272,14 +369,37 @@ pip install -r requirements.txt
 # atom mapping (experiments/05): RDKit, CPU torch, rxnmapper 0.5.0
 conda create -n pf-map python=3.10 && conda activate pf-map
 pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install rdkit rxnmapper==0.5.0
+pip install rdkit rxnmapper==0.5.0 openpyxl      # openpyxl: only for --kndpad
 
 # thermodynamics (experiments/09): equilibrator-api 0.6.0, used offline
 conda create -n pf-thermo python=3.10 && conda activate pf-thermo
 pip install equilibrator-api==0.6.0
 # place two files in ~/.cache/equilibrator/ (automatic download is unreliable):
 #   compounds.sqlite  doi:10.5281/zenodo.4128543      cc_params.npz  doi:10.5281/zenodo.4013789
+
+# FindPrimaryPairs (experiments/18): PSAMM
+conda create -n pf-psamm python=3.10 && conda activate pf-psamm
+pip install psamm==1.2.1 pandas numpy networkx "setuptools<81"
+
+# PyMiner (experiments/20): the tool itself, run in scratch copies
+conda create -n pf-pyminer python=3.10 && conda activate pf-pyminer
+pip install rdkit openpyxl psutil cobra PyQt5 "numpy<2" pandas
 ```
+
+The comparison experiments use third-party code and data that are not part of the repository (`third_party/` is git-ignored):
+
+```bash
+mkdir -p third_party && cd third_party
+git clone https://github.com/EPFL-LCSB/NICEpath.git              # experiments/17: commit 5913bae (its data files are git-lfs pointers;
+                                                                  #   the S2 table is data/original/Main_RPAIRS_KEGG.tsv)
+git clone https://github.com/CC-SXF/PyMiner.git                  # experiments/20 (MIT licence). Its pickled caches are not loaded:
+                                                                  #   the script builds scratch copies and regenerates them from the xlsx
+docker pull brsynth/retropath2:standalone                         # experiments/24 (KNIME workflow, run with --network none)
+# RetroRules rr02 rp2 retro rules, Zenodo 5828017 (md5 1a8e62796b4aec249c1293ea7c2c7770): extract
+#   retrorules_rr02_rp2_flat_retro.csv and keep diameters >= 12 as third_party/retrorules_d12/rules_d12.csv
+```
+
+PyMiner's hard-coded memory guard (`mempercent = 85`, `memgb = 16`) makes it answer "pathway doesn't exist" for every query on a machine that already uses more than 16 GB; `experiments/20` raises it in the scratch copies only. Downloaded rule files, clones and archives were treated as untrusted data (separate directories, no code executed from them except the tools named above).
 
 Each script is run from the repository root and writes to `results/`. (The `phase1`/`phase2`/`phase3`/`phase5` prefixes in some file names only record the stage of the study in which the file was produced: soft weights, MetaCyc benchmark, score selection, sweeps.) LightGBM / Random Forest fits should use `n_jobs ≤ 12` when other jobs are running; thread oversubscription slowed them more than tenfold.
 
@@ -301,8 +421,16 @@ Each script is run from the repository root and writes to `results/`. (The `phas
 | FBA yields | `12_yield_fba.py` | pathfinder | `butanol_yield.csv` |
 | Validated-route rank, cofactor-node effect | `15_butanol_reference.py` | pathfinder | `butanol_reference.csv`, `phase5_nocofactor_nodes.csv` |
 | Butanol summary table | `16_butanol_summary.py` | pathfinder | `butanol_summary.csv` |
+| NICEpath's own code on extended pair tables | `17_nicepath_code_extended.py`, `17b_nicepath_paired.py` | pathfinder | `nicepath_code_ranks.csv`, `nicepath_code_summary.csv`, `nicepath_code_paired.csv`, `nicepath_tables/` |
+| FindPrimaryPairs pairs | `18_findprimarypairs.py` | pf-psamm | `fpp_pairs.csv` |
+| Pair-set baselines (hop count, FindPrimaryPairs, PyMiner sets) | `19_baselines_pairsets.py` | pathfinder | `baselines_ranks.csv`, `baselines_summary.csv`, `pyminer_pairs.csv` |
+| PyMiner, the real tool | `20_run_pyminer.py BENCH THRESHOLD [WORKERS]` | pf-pyminer | `pyminer_runs_<bench>_<threshold>.jsonl` |
+| Thiolase-bypass candidates, MDF, yield | `21_design_malonyl_bypass.py`, `22_design_thermo.py`, `23_design_yield.py` | pathfinder, pf-thermo, pathfinder | `design_malonyl_paths.json`, `design_malonyl_thermo*.csv`, `design_malonyl_yield.csv` |
+| RetroPath2.0 sample, scoring | `24_run_retropath2.py [N] [WORKERS] [MINUTES]`, `27_analyze_retropath2.py` | pathfinder + docker | `rp2_runs.jsonl`, `rp2_summary.csv`, `rp2_comparison.csv` |
+| Beyond KEGG: map KndPad reactions, rank the 2,812 pathways | `05_atom_map_car.py --kndpad` (and `--kndpad --second-pass`), `25_beyond_kegg.py` | pf-map, pathfinder | `kndpad_atom_mapped_pairs*.csv`, `beyond_kegg_ranks.csv`, `beyond_kegg_summary.csv` |
+| Comparison table with paired bootstrap | `26_compare_methods.py` | pathfinder | `method_comparison.csv`, `method_comparison_paired.csv` |
 
-Order: 02 → 03 → 04; 05 (both passes) and 06 → 10 → 11 → 13 and 14 (07 is independent); 13 → 08 → 09 and 12 → 16; 15 needs 13. `experiments/common.py` holds shared helpers (pair table, benchmarks, graph construction, parallel rank evaluation).
+Order: 02 → 03 → 04; 05 (both passes) and 06 → 10 → 11 → 13 and 14 (07 is independent); 13 → 08 → 09 and 12 → 16; 15 needs 13. The comparison block needs 10 and 13 first: 17 → 17b; 18 → 19; 20 (any time after 03); 26 after 11, 17, 19 and 20; 21 → 22 → 23 after 13; 24 → 27; 05 `--kndpad` → 25. Run times on a 64-core machine: 05 `--kndpad` about 40 minutes plus 8 minutes for the second pass; 20 about 30–36 minutes for MetaCyc at 24 workers; 24 about 50 minutes for 23 queries at 12 containers. `experiments/common.py` holds shared helpers (pair table, benchmarks, graph construction, parallel rank evaluation).
 
 ---
 
@@ -310,12 +438,16 @@ Order: 02 → 03 → 04; 05 (both passes) and 06 → 10 → 11 → 13 and 14 (07
 
 - NICEpath-50 is NICEpath's own test set with NICEpath's CAR values; independent evidence comes from MetaCyc-KEGG and PyMiner-18.
 - MetaCyc-KEGG is the 37% of PyMiner's pathways that map fully to KEGG compounds; pathways with non-KEGG compounds are out of reach for any KEGG-graph method.
-- Scores for uncurated pairs come from RXNMapper and a learned model, not from curated ground truth. Agreement with curated CAR on curated pairs (Spearman 0.949) bounds but does not prove their quality elsewhere. FindPrimaryPairs and RDT were not run (formula Jaccard stands in for the former); PyMiner-style Dice pair scores and RetroPathRL's 20 pathways were not evaluated.
+- Scores for uncurated pairs come from RXNMapper and a learned model, not from curated ground truth. Agreement with curated CAR on curated pairs (Spearman 0.949) bounds but does not prove their quality elsewhere. RetroPathRL's 20 pathways were not evaluated.
 - The dev/test split is by pathway, not by compound or reaction, so the two halves share edges. This affects only the choice among score variants: no score is trained on a benchmark pathway.
 - The α dial and the cofactor-node rule were set after seeing results; the full α grid is reported.
 - MDF ignores enzyme kinetics and co-substrate supply, and its cofactor ratio limits are literature-based assumptions. FBA yields are identical across pathways.
-- The butanol case study is a retrospective check on one known route; there is no wet-lab validation.
-- KEGG annotation in the host models limits host integration to cytosolic metabolites with a `kegg.compound` annotation.
+- The butanol case study and the thiolase-bypass check are retrospective checks against published routes; there is no wet-lab validation, and the bypass result reproduces a known design principle.
+- An edge can be realised by several reactions with different energetics; the default choice is the first listed one and can be wrong (section 5.8). Alternatives are evaluated only in the design check.
+- The real PyMiner was run with a 120 s limit per query (7% of the MetaCyc queries reached it), on KEGG only and without its host, flux and thermodynamic filters; its ties are broken at random (expected rank). Its pair-set emulation and FindPrimaryPairs pairs use hop counts or our CAR formula, not the tools' own ranking.
+- RetroPath2.0 was run on 23 three-step pathways with rules of diameter ≥ 12 and a small sink; it is not a ranked-path method, so the comparison is coarse. Rhea and MetaCyc (section 5.7) were tested through one merged database; ATLASx was not. The MetaCyc-only row of section 5.7 is circular.
+- The literature search for earlier use of machine atom mapping in NICEpath-type graphs was short (web search), not a systematic review.
+- KEGG annotation in the host models limits host integration to metabolites with a `kegg.compound` annotation (all compartments are accepted as available).
 
 ---
 
@@ -332,6 +464,7 @@ Order: 02 → 03 → 04; 05 (both passes) and 06 → 10 → 11 → 13 and 14 (07
 | `data/benchmarks/` | the MetaCyc-KEGG benchmark (generated by `experiments/03`) |
 | `data/external/` | PyMiner S1 table, iML1515 |
 | `results/` | outputs of every experiment |
+| `third_party/` | clones, rule sets and scratch copies for experiments 17–27 (git-ignored; section 7) |
 | `material/` | the NICEpath paper and its supplement (reference only) |
 | `REPORT.md` | the results with additional detail |
 | `ASSESSMENT.md`, `PLAN.md` | development notes |
@@ -345,4 +478,6 @@ Order: 02 → 03 → 04; 05 (both passes) and 06 → 10 → 11 → 13 and 14 (07
 - `data/original/pyminer_validation_set.csv`: 18 of the 20 experimentally verified pathways of Song et al., *PyMiner*, PLoS ONE 17(4):e0266783 (2022). `data/external/pyminer_S1_table.xlsx` is that paper's S1 Table (CC BY), the source of the 2,812 MetaCyc pathways.
 - `data/original/e_coli_core.json` and `data/external/iML1515.json`: BiGG Models.
 - Atom mapping: RXNMapper (Schwaller et al., Sci. Adv. 2021). Thermodynamics: eQuilibrator 3 (Beber et al., NAR 2022) and component contribution (Noor et al., PLoS Comput. Biol. 2013); max-min driving force: Noor et al., PLoS Comput. Biol. 2014. Butanol anchor: Shen et al., Appl. Environ. Microbiol. 77:2905 (2011).
-- Related methods: FindPrimaryPairs (Steffensen et al. 2018), PyMiner (Song et al. 2022), NICEpath (Hafner & Hatzimanikatis 2021).
+- Compared methods: NICEpath (Hafner & Hatzimanikatis 2021); PyMiner (Song et al. 2022; code github.com/CC-SXF/PyMiner, MIT); FindPrimaryPairs (Steffensen et al. 2018) as implemented in PSAMM (Steffensen et al., PLoS Comput. Biol. 12:e1004732, 2016); RetroPath2.0 (Delépine et al., Metab. Eng. 45:158, 2018) with RetroRules rr02 (Duigou et al., Nucleic Acids Res. 47:D1229, 2019; Zenodo 5828017); atom-tracking path search on KEGG RPAIR (Heath et al., Bioinformatics 2010).
+- Beyond KEGG: the KndPad database (KEGG + Rhea + MetaCyc + MetaNetX) is the one built for PyMiner; the MetaCyc pathways of the benchmark come from its S1 Table.
+- Design check: Lan & Liao, *ATP drives direct photosynthetic production of 1-butanol in cyanobacteria*, Proc. Natl. Acad. Sci. USA 109:6018–6023 (2012).

@@ -1,0 +1,82 @@
+benchmark,other,k,pathfinder_minus_other,lo,hi,n
+metacyc_test,NICEpath (published code and table),1,12.835249042145595,9.382183908045976,16.28352490421456,522
+metacyc_test,NICEpath (published code and table),10,34.291187739463595,29.885057471264364,38.69731800766284,522
+metacyc_test,NICEpath (published code and table),100,40.61302681992338,36.206896551724135,45.0191570881226,522
+pyminer18,NICEpath (published code and table),1,27.77777777777778,5.555555555555555,55.55555555555556,18
+pyminer18,NICEpath (published code and table),10,38.88888888888889,16.666666666666664,61.111111111111114,18
+pyminer18,NICEpath (published code and table),100,38.88888888888889,16.666666666666664,61.111111111111114,18
+nicepath50,NICEpath (published code and table),1,-26.0,-38.0,-14.000000000000002,50
+nicepath50,NICEpath (published code and table),10,-6.000000000000005,-14.000000000000002,0.0,50
+nicepath50,NICEpath (published code and table),100,-7.9999999999999964,-16.000000000000004,-1.9999999999999907,50
+metacyc_test,NICEpath + RXNMapper CAR (published code),1,0.19157088122605526,-1.149425287356323,1.5325670498084283,522
+metacyc_test,NICEpath + RXNMapper CAR (published code),10,-1.3409961685823757,-3.069923371647513,0.5747126436781547,522
+metacyc_test,NICEpath + RXNMapper CAR (published code),100,0.0,-1.7241379310344862,1.9157088122605304,522
+pyminer18,NICEpath + RXNMapper CAR (published code),1,22.222222222222225,5.555555555555555,44.44444444444444,18
+pyminer18,NICEpath + RXNMapper CAR (published code),10,22.22222222222222,5.555555555555553,44.44444444444444,18
+pyminer18,NICEpath + RXNMapper CAR (published code),100,22.22222222222222,5.555555555555553,44.44444444444444,18
+nicepath50,NICEpath + RXNMapper CAR (published code),1,-6.0,-14.000000000000002,0.0,50
+nicepath50,NICEpath + RXNMapper CAR (published code),10,-2.0000000000000018,-6.000000000000005,0.0,50
+nicepath50,NICEpath + RXNMapper CAR (published code),100,-7.9999999999999964,-16.000000000000004,-1.9999999999999907,50
+metacyc_test,"KEGG main pairs, hop count",1,15.708812260536398,11.877394636015326,19.353448275862043,522
+metacyc_test,"KEGG main pairs, hop count",10,40.0383141762452,35.24904214559387,44.25287356321839,522
+metacyc_test,"KEGG main pairs, hop count",100,46.743295019157095,42.337164750957854,50.95785440613027,522
+pyminer18,"KEGG main pairs, hop count",1,27.77777777777778,0.0,55.55555555555556,18
+pyminer18,"KEGG main pairs, hop count",10,38.88888888888889,16.666666666666668,61.111111111111114,18
+pyminer18,"KEGG main pairs, hop count",100,38.88888888888889,16.666666666666668,61.111111111111114,18
+nicepath50,"KEGG main pairs, hop count",1,-12.0,-28.000000000000004,6.0,50
+nicepath50,"KEGG main pairs, hop count",10,12.0,-2.0000000000000018,26.049999999999727,50
+nicepath50,"KEGG main pairs, hop count",100,9.999999999999998,-4.0000000000000036,24.0,50
+metacyc_test,"FindPrimaryPairs pairs, hop count",1,19.34865900383142,15.900383141762454,23.18007662835249,522
+metacyc_test,"FindPrimaryPairs pairs, hop count",10,34.6743295019157,30.459770114942526,38.88888888888889,522
+metacyc_test,"FindPrimaryPairs pairs, hop count",100,28.352490421455943,24.137931034482758,32.75862068965517,522
+pyminer18,"FindPrimaryPairs pairs, hop count",1,27.77777777777778,0.0,50.0,18
+pyminer18,"FindPrimaryPairs pairs, hop count",10,27.77777777777778,11.11111111111111,50.0,18
+pyminer18,"FindPrimaryPairs pairs, hop count",100,22.22222222222222,5.555555555555553,44.44444444444444,18
+nicepath50,"FindPrimaryPairs pairs, hop count",1,38.0,24.000000000000004,52.0,50
+nicepath50,"FindPrimaryPairs pairs, hop count",10,53.99999999999999,40.0,68.0,50
+nicepath50,"FindPrimaryPairs pairs, hop count",100,48.0,34.0,62.0,50
+metacyc_test,"FindPrimaryPairs pairs, 1/CAR",1,3.8314176245210745,0.957854406130268,6.704980842911878,522
+metacyc_test,"FindPrimaryPairs pairs, 1/CAR",10,13.40996168582375,9.961685823754785,17.049808429118773,522
+metacyc_test,"FindPrimaryPairs pairs, 1/CAR",100,16.283524904214563,12.643678160919535,20.11494252873563,522
+pyminer18,"FindPrimaryPairs pairs, 1/CAR",1,5.555555555555558,-11.111111111111112,22.222222222222225,18
+pyminer18,"FindPrimaryPairs pairs, 1/CAR",10,16.666666666666668,0.0,33.333333333333336,18
+pyminer18,"FindPrimaryPairs pairs, 1/CAR",100,11.11111111111111,0.0,27.77777777777778,18
+nicepath50,"FindPrimaryPairs pairs, 1/CAR",1,20.0,9.999999999999998,32.0,50
+nicepath50,"FindPrimaryPairs pairs, 1/CAR",10,27.999999999999993,14.000000000000002,42.0,50
+nicepath50,"FindPrimaryPairs pairs, 1/CAR",100,28.000000000000004,12.0,42.00000000000001,50
+metacyc_test,"PyMiner pair set (t = 1.0), hop count (graph emulation)",1,0.0,-3.0651340996168592,3.0651340996168566,522
+metacyc_test,"PyMiner pair set (t = 1.0), hop count (graph emulation)",10,-0.3831417624521105,-3.256704980842906,2.298850574712652,522
+metacyc_test,"PyMiner pair set (t = 1.0), hop count (graph emulation)",100,1.1494252873563315,-1.5325670498084198,3.831417624521072,522
+pyminer18,"PyMiner pair set (t = 1.0), hop count (graph emulation)",1,0.0,-16.666666666666668,16.666666666666664,18
+pyminer18,"PyMiner pair set (t = 1.0), hop count (graph emulation)",10,5.555555555555558,0.0,16.666666666666675,18
+pyminer18,"PyMiner pair set (t = 1.0), hop count (graph emulation)",100,0.0,0.0,0.0,18
+nicepath50,"PyMiner pair set (t = 1.0), hop count (graph emulation)",1,10.000000000000004,-2.0000000000000018,21.999999999999996,50
+nicepath50,"PyMiner pair set (t = 1.0), hop count (graph emulation)",10,17.999999999999993,6.000000000000005,30.04999999999973,50
+nicepath50,"PyMiner pair set (t = 1.0), hop count (graph emulation)",100,12.0,0.0,24.0,50
+metacyc_test,"PyMiner pair set (t = 0.1), hop count (graph emulation)",1,1.149425287356323,-2.490421455938699,4.980842911877395,522
+metacyc_test,"PyMiner pair set (t = 0.1), hop count (graph emulation)",10,4.214559386973171,0.9578544061302652,7.471264367816088,522
+metacyc_test,"PyMiner pair set (t = 0.1), hop count (graph emulation)",100,7.854406130268199,4.597701149425282,11.30268199233716,522
+pyminer18,"PyMiner pair set (t = 0.1), hop count (graph emulation)",1,0.0,-16.666666666666664,16.666666666666664,18
+pyminer18,"PyMiner pair set (t = 0.1), hop count (graph emulation)",10,5.555555555555558,0.0,16.666666666666668,18
+pyminer18,"PyMiner pair set (t = 0.1), hop count (graph emulation)",100,0.0,0.0,0.0,18
+nicepath50,"PyMiner pair set (t = 0.1), hop count (graph emulation)",1,-3.9999999999999982,-20.0,12.0,50
+nicepath50,"PyMiner pair set (t = 0.1), hop count (graph emulation)",10,9.999999999999998,-3.9999999999999925,22.000000000000007,50
+nicepath50,"PyMiner pair set (t = 0.1), hop count (graph emulation)",100,6.000000000000005,-6.000000000000005,18.000000000000004,50
+metacyc_test,"PyMiner, real tool (t = 1.0)",1,4.789272030651342,1.915708812260536,7.662835249042149,522
+metacyc_test,"PyMiner, real tool (t = 1.0)",10,-0.3831417624521105,-3.065134099616862,2.298850574712641,522
+metacyc_test,"PyMiner, real tool (t = 1.0)",100,1.532567049808431,-1.1494252873563204,4.406130268199238,522
+nicepath50,"PyMiner, real tool (t = 1.0)",1,16.000000000000004,3.9999999999999982,28.000000000000004,50
+nicepath50,"PyMiner, real tool (t = 1.0)",10,15.999999999999993,2.0000000000000018,28.000000000000004,50
+nicepath50,"PyMiner, real tool (t = 1.0)",100,7.9999999999999964,-4.0000000000000036,20.000000000000007,50
+pyminer18,"PyMiner, real tool (t = 1.0)",1,0.0,-16.666666666666664,16.666666666666668,18
+pyminer18,"PyMiner, real tool (t = 1.0)",10,5.555555555555558,0.0,16.666666666666668,18
+pyminer18,"PyMiner, real tool (t = 1.0)",100,0.0,0.0,0.0,18
+metacyc_test,"PyMiner, real tool (t = 0.1)",1,6.1302681992337185,2.6819923371647487,9.38697318007663,522
+metacyc_test,"PyMiner, real tool (t = 0.1)",10,5.747126436781603,2.298850574712652,9.195402298850574,522
+metacyc_test,"PyMiner, real tool (t = 0.1)",100,9.195402298850574,5.938697318007657,12.835249042145591,522
+nicepath50,"PyMiner, real tool (t = 0.1)",1,8.000000000000002,-6.0,22.000000000000004,50
+nicepath50,"PyMiner, real tool (t = 0.1)",10,7.9999999999999964,-4.0000000000000036,21.999999999999996,50
+nicepath50,"PyMiner, real tool (t = 0.1)",100,6.000000000000005,-6.000000000000005,18.000000000000004,50
+pyminer18,"PyMiner, real tool (t = 0.1)",1,0.0,-16.666666666666664,16.666666666666668,18
+pyminer18,"PyMiner, real tool (t = 0.1)",10,5.555555555555558,0.0,16.666666666666668,18
+pyminer18,"PyMiner, real tool (t = 0.1)",100,0.0,0.0,0.0,18

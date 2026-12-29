@@ -68,18 +68,19 @@ def yields(model, anaerobic, coupled):
     return f, glc
 
 
-rows = []
-for rec in json.load(open(f'{ROOT}/results/butanol_pathways.json')):
-    base = cobra.io.load_json_model(HOSTS[rec['host']])
-    for p in rec['feasible']:
-        m = base.copy()
-        add_pathway(m, p['equations'], f"{rec['source']}_{p['rank']}")
-        for anaerobic in (True, False):
-            for coupled in (False, True):
-                f, glc = yields(m, anaerobic, coupled)
-                rows.append(dict(host=rec['host'], source=rec['source'], rank=p['rank'],
-                                 condition='anaerobic' if anaerobic else 'aerobic', coupled=coupled,
-                                 butanol_flux=f, mol_per_mol=f / glc, c_mol_yield=4 * f / (6 * glc),
-                                 g_per_g=f * M_BUOH / (glc * M_GLC)))
-    print(rec['host'], rec['source'], 'done', flush=True)
-pd.DataFrame(rows).to_csv(f'{ROOT}/results/butanol_yield.csv', index=False)
+if __name__ == '__main__':
+    rows = []
+    for rec in json.load(open(f'{ROOT}/results/butanol_pathways.json')):
+        base = cobra.io.load_json_model(HOSTS[rec['host']])
+        for p in rec['feasible']:
+            m = base.copy()
+            add_pathway(m, p['equations'], f"{rec['source']}_{p['rank']}")
+            for anaerobic in (True, False):
+                for coupled in (False, True):
+                    f, glc = yields(m, anaerobic, coupled)
+                    rows.append(dict(host=rec['host'], source=rec['source'], rank=p['rank'],
+                                     condition='anaerobic' if anaerobic else 'aerobic', coupled=coupled,
+                                     butanol_flux=f, mol_per_mol=f / glc, c_mol_yield=4 * f / (6 * glc),
+                                     g_per_g=f * M_BUOH / (glc * M_GLC)))
+        print(rec['host'], rec['source'], 'done', flush=True)
+    pd.DataFrame(rows).to_csv(f'{ROOT}/results/butanol_yield.csv', index=False)

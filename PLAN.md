@@ -1,6 +1,6 @@
 # pathfinder — plan
 
-**Status (2026-12-29): executed; results and deviations in `REPORT.md`.** Boxes below are ticked where done; unticked items are listed at the end of `REPORT.md` §7.
+**Status (2026-12-29): executed; results and deviations in `REPORT.md`.** Boxes below are ticked where done; the limitations are in `REPORT.md` §10. A follow-up block (`experiments/17`–`27`) then ran the competing methods, tried databases beyond KEGG and added a design check: `REPORT.md` §7–9.
 
 **Target claim:** CAR needs atom mapping, so it is undefined for most of KEGG. We predict a continuous main-pair score from structure alone and use it as a soft edge weight, then couple the search to thermodynamics and GEM yield.
 
@@ -38,7 +38,7 @@
 - [x] Features: MCS ratio (`rdFMCS`), element and heavy-atom counts, cofactor/R-group/polymer flags, direction-aware pair encoding.
 - [x] Reaction-level scoring: rank candidates within each reaction, with a mutual-best-match rule (PyMiner).
 - [x] Model: gradient boosting on dense features first. GNNs only after the data grows.
-- [x] Baselines that must be beaten: CAR (AUC 0.79), MCS ratio alone, FindPrimaryPairs (>97% from formulas), RDT/RXNMapper. *(FindPrimaryPairs approximated by formula Jaccard; RDT not run; RXNMapper used as the label source.)*
+- [x] Baselines that must be beaten: CAR (AUC 0.79), MCS ratio alone, FindPrimaryPairs (>97% from formulas), RDT/RXNMapper. *(The classifier benchmark used formula Jaccard as a FindPrimaryPairs stand-in; the real FindPrimaryPairs (PSAMM) and PyMiner's RDT-based pair sets were run afterwards at pathway level, `REPORT.md` §7; RXNMapper is the label source.)*
 - [x] Check domain shift: the 34,909 unknown pairs are predicted 25% main vs 53% in the labelled data. Build a validation slice that resembles them (R groups, large compounds).
 
 ## Phase 4 — Thermodynamics and host integration
@@ -49,7 +49,7 @@
 
 ## Phase 5 — Benchmark and write-up
 
-- [ ] Baselines actually run, not cited: unweighted shortest path, NICEpath (all three transforms), PyMiner-style Dice pairs, FindPrimaryPairs. *(done: hop count, all three transforms; not run: Dice pairs, the real FindPrimaryPairs.)*
+- [x] Baselines actually run, not cited: unweighted shortest path, NICEpath (all three transforms; its own code), PyMiner (the real tool and its pair sets), FindPrimaryPairs, RetroPath2.0 (23 pathways). *(Result: a tie with PyMiner and with NICEpath + RXNMapper on MetaCyc; `REPORT.md` §7.)*
 - [x] Two benchmarks: NICEpath 50 (central metabolism) and MetaCyc 2,812 (independent). *(MetaCyc = 1,044 KEGG-mappable; PyMiner's 18 added; RetroPathRL's 20 not added.)*
 - [x] Ablations: hard filter vs soft weights, ML vs CAR, with and without thermodynamics.
 - [ ] Release code, splits, environment, and data with DOIs.
@@ -66,5 +66,6 @@
 
 ## Open items
 
-- NICEpath's code (`compare_algorithms.py`, GitHub) can reproduce their supplementary figures. Use it to confirm our K=100 comparison.
-- Licences and sizes for Rhea, MetaCyc, and PyMiner's data are unchecked.
+- ~~NICEpath's code reproduces their figures~~ done (`experiments/17`): it reproduces their published NICEpath-50 numbers on our copy of Table S2.
+- Licences: PyMiner's code is MIT and its S1 Table CC BY, RetroRules is CC BY 4.0; the licences of Rhea and MetaCyc content are unchecked (only MetaCyc pathway lists inside PyMiner's S1 Table are used).
+- Not done: ATLASx, RetroPathRL's 20 pathways, wet-lab validation, the release with DOIs.

@@ -86,21 +86,22 @@ def mdf(steps, ratios=None):
     return float(res.x[n]), [j for j in range(len(steps)) if slack[j] < 1e-6]
 
 
-rows, step_rows = [], []
-for rec in json.load(open(f'{ROOT}/results/butanol_pathways.json')):
-    for p in rec['feasible']:
-        try:
-            steps = [step_energy(e) for e in p['equations']]
-        except Exception as e:
-            print('skip', rec['host'], rec['source'], p['rank'], type(e).__name__, str(e)[:80]); continue
-        B_free, _ = mdf(steps)
-        B, bott = mdf(steps, RATIOS)
-        for j, ((dg0, err, _), rid, eq) in enumerate(zip(steps, p['reactions'], p['equations'])):
-            step_rows.append(dict(host=rec['host'], source=rec['source'], rank=p['rank'], step=j + 1,
-                                  reaction=rid, equation=eq, dg0=dg0, dg0_err=err, bottleneck=j in bott))
-        rows.append(dict(host=rec['host'], source=rec['source'], rank=p['rank'], steps=len(steps),
-                         mdf=B, mdf_free=B_free, feasible=B > 0, bottleneck=','.join(p['reactions'][j] for j in bott),
-                         sum_dg0=sum(s[0] for s in steps), car_distance=p['score']))
-        print(f"{rec['host']:12s} {rec['source']} rank {p['rank']:2d}: {len(steps)} steps, MDF {B:7.2f} kJ/mol (free ratios {B_free:6.2f})", flush=True)
-pd.DataFrame(step_rows).to_csv(f'{ROOT}/results/butanol_thermo_steps.csv', index=False)
-pd.DataFrame(rows).to_csv(f'{ROOT}/results/butanol_thermo.csv', index=False)
+if __name__ == '__main__':
+    rows, step_rows = [], []
+    for rec in json.load(open(f'{ROOT}/results/butanol_pathways.json')):
+        for p in rec['feasible']:
+            try:
+                steps = [step_energy(e) for e in p['equations']]
+            except Exception as e:
+                print('skip', rec['host'], rec['source'], p['rank'], type(e).__name__, str(e)[:80]); continue
+            B_free, _ = mdf(steps)
+            B, bott = mdf(steps, RATIOS)
+            for j, ((dg0, err, _), rid, eq) in enumerate(zip(steps, p['reactions'], p['equations'])):
+                step_rows.append(dict(host=rec['host'], source=rec['source'], rank=p['rank'], step=j + 1,
+                                      reaction=rid, equation=eq, dg0=dg0, dg0_err=err, bottleneck=j in bott))
+            rows.append(dict(host=rec['host'], source=rec['source'], rank=p['rank'], steps=len(steps),
+                             mdf=B, mdf_free=B_free, feasible=B > 0, bottleneck=','.join(p['reactions'][j] for j in bott),
+                             sum_dg0=sum(s[0] for s in steps), car_distance=p['score']))
+            print(f"{rec['host']:12s} {rec['source']} rank {p['rank']:2d}: {len(steps)} steps, MDF {B:7.2f} kJ/mol (free ratios {B_free:6.2f})", flush=True)
+    pd.DataFrame(step_rows).to_csv(f'{ROOT}/results/butanol_thermo_steps.csv', index=False)
+    pd.DataFrame(rows).to_csv(f'{ROOT}/results/butanol_thermo.csv', index=False)

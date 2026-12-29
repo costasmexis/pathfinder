@@ -1,0 +1,6 @@
+method,n,top1,top10,top100
+pathfinder hybrid score,23,47.8,87.0,87.0
+NICEpath curated pairs (own harness),23,13.0,17.4,21.7
+"PyMiner, real tool (t = 1.0)",23,34.8,78.3,87.0
+RetroPath2.0: reference chain in scope,23,,,21.7
+RetroPath2.0: first compound reached by any chain,23,,,52.2

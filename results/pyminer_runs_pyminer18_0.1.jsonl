@@ -1,0 +1,18 @@
+{"idx": 0, "length": 5, "thr": 0.1, "returned": 6, "unique_paths": 1, "found": false, "msgs": ["Search Time: 0.974595s", "The total number of the retrieved pathways is 6.\n"], "secs": 9.1}
+{"idx": 1, "length": 2, "thr": 0.1, "returned": 1, "unique_paths": 1, "found": true, "pos": 1, "n_shorter": 0, "n_equal": 1, "exp_rank": 1.0, "msgs": ["Search Time: 0.000166s", "The total number of the retrieved pathways is 1.\n"], "secs": 10.8}
+{"idx": 2, "length": 2, "thr": 0.1, "returned": 0, "unique_paths": 0, "found": false, "msgs": ["Search Time: 0.000283s"], "secs": 9.1}
+{"idx": 3, "length": 5, "thr": 0.1, "returned": 348, "unique_paths": 20, "found": true, "pos": 10, "n_shorter": 3, "n_equal": 17, "exp_rank": 12.0, "msgs": ["Search Time: 0.220557s", "The total number of the retrieved pathways is 348.\n"], "secs": 8.6}
+{"idx": 4, "length": 2, "thr": 0.1, "returned": 0, "unique_paths": 0, "found": false, "msgs": ["Search Time: 0.000298s"], "secs": 10.0}
+{"idx": 5, "length": 4, "thr": 0.1, "returned": 1, "unique_paths": 1, "found": true, "pos": 1, "n_shorter": 0, "n_equal": 1, "exp_rank": 1.0, "msgs": ["Search Time: 0.005612s", "The total number of the retrieved pathways is 1.\n"], "secs": 7.2}
+{"idx": 6, "length": 3, "thr": 0.1, "returned": 1, "unique_paths": 1, "found": true, "pos": 1, "n_shorter": 0, "n_equal": 1, "exp_rank": 1.0, "msgs": ["Search Time: 0.000822s", "The total number of the retrieved pathways is 1.\n"], "secs": 8.6}
+{"idx": 7, "length": 7, "thr": 0.1, "returned": 1, "unique_paths": 1, "found": true, "pos": 1, "n_shorter": 0, "n_equal": 1, "exp_rank": 1.0, "msgs": ["Search Time: 0.000435s", "The total number of the retrieved pathways is 1.\n"], "secs": 9.8}
+{"idx": 8, "length": 6, "thr": 0.1, "returned": 1, "unique_paths": 1, "found": true, "pos": 1, "n_shorter": 0, "n_equal": 1, "exp_rank": 1.0, "msgs": ["Search Time: 0.267077s", "The total number of the retrieved pathways is 1.\n"], "secs": 9.0}
+{"idx": 9, "length": 3, "thr": 0.1, "returned": 2, "unique_paths": 1, "found": true, "pos": 1, "n_shorter": 0, "n_equal": 1, "exp_rank": 1.0, "msgs": ["Search Time: 0.000317s", "The total number of the retrieved pathways is 2.\n"], "secs": 7.0}
+{"idx": 10, "length": 5, "thr": 0.1, "returned": 5, "unique_paths": 3, "found": true, "pos": 2, "n_shorter": 0, "n_equal": 3, "exp_rank": 2.0, "msgs": ["Search Time: 0.004482s", "The total number of the retrieved pathways is 5.\n"], "secs": 11.4}
+{"idx": 11, "length": 7, "thr": 0.1, "returned": 0, "unique_paths": 0, "found": false, "msgs": ["Search Time: 0.038706s"], "secs": 9.9}
+{"idx": 12, "length": 8, "thr": 0.1, "returned": 0, "unique_paths": 0, "found": false, "msgs": ["Search Time: 0.205492s"], "secs": 12.3}
+{"idx": 13, "length": 9, "thr": 0.1, "returned": 0, "unique_paths": 0, "found": false, "msgs": ["Search Time: 1.861156s"], "secs": 12.1}
+{"idx": 14, "length": 13, "thr": 0.1, "returned": 24, "unique_paths": 4, "found": false, "msgs": ["Search Time: 1.797509s", "The total number of the retrieved pathways is 24.\n"], "secs": 13.8}
+{"idx": 15, "length": 4, "thr": 0.1, "returned": 1, "unique_paths": 1, "found": true, "pos": 1, "n_shorter": 0, "n_equal": 1, "exp_rank": 1.0, "msgs": ["Search Time: 0.000603s", "The total number of the retrieved pathways is 1.\n"], "secs": 12.4}
+{"idx": 16, "length": 10, "thr": 0.1, "returned": 946, "unique_paths": 100, "found": false, "msgs": ["Search Time: 4.828702s", "The total number of the retrieved pathways is 946.\n"], "secs": 18.4}
+{"idx": 17, "length": 7, "thr": 0.1, "returned": 0, "unique_paths": 0, "found": false, "msgs": ["Search Time: 0.147381s"], "secs": 12.1}

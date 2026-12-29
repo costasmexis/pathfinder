@@ -66,7 +66,7 @@ class Pathway:
     
     ''' Update self.cobra_kegg_mets with metabolites available in the host microorganism '''
     def _update_cobra_kegg_mets(self, cobra_model: Microorganism) -> list:
-        self.cobra_kegg_mets = cobra_model.metabolites_df['kegg'].tolist()
+        self.cobra_kegg_mets = [k for ks in cobra_model.metabolites_df['kegg_all'] for k in ks]
 
     ''' Function to define self.path_compound and self.path_reactions given a single pathway '''
     def single_pathway(self, path: list):
@@ -127,18 +127,23 @@ class Pathway:
             return right, left, '<--'
         return None, None, None
 
-    ''' Select one reaction per pathway step. Every candidate is tried in order; the first
-        whose reactants are all available (host metabolites or products of earlier
-        selected steps) is kept, together with its direction along the pathway flow. '''
-    def select_reactions(self, data: Data, cobra_model: Microorganism, verbose=False) -> None:
+    ''' Select one reaction per pathway step. Candidates are tried in table order; the first whose reactants are
+        all available (host metabolites or products of earlier selected steps) is kept, together with its direction
+        along the pathway flow. prefer_host=True tries reactions that the host model already carries first. That is
+        off by default: for crotonoyl-CoA -> butanoyl-CoA it would pick the host's FAD-dependent acyl-CoA
+        dehydrogenase run in reverse instead of the NADH-dependent trans-enoyl-CoA reductase that the validated
+        route needs. An edge can be realised by several reactions with different energetics (acetyl-CoA ->
+        malonyl-CoA: a carboxylation without ATP, or acetyl-CoA carboxylase); 22_design_thermo.py evaluates them. '''
+    def select_reactions(self, data: Data, cobra_model: Microorganism, verbose=False, prefer_host=False) -> None:
         self.selected_pathway_reactions = []
         self.direction = []
         self._update_cobra_kegg_mets(cobra_model)
         available = set(self.cobra_kegg_mets)
+        host_rxns = cobra_model.kegg_reactions if prefer_host else set()
 
         for j, candidates in enumerate(self.path_reactions):
             chosen = None
-            for r_i in candidates:
+            for r_i in sorted(candidates, key=lambda r: r not in host_rxns):
                 reactants, products, arrow = self._orient(data.reactions[r_i], self.path_compound[j])
                 if reactants is None:
                     continue
