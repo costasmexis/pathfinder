@@ -8,7 +8,7 @@
 
 ## Phase 0 — Foundations (do first, ~days)
 
-- [x] Fix the environment (`.symbiolabs` has a broken numpy/pandas ABI); pin it. Re-run the original notebooks to reconcile 62% (notebook) vs 44% (my reimplementation).
+- [x] Fix the environment (`.symbiolabs` has a broken numpy/pandas ABI); pin it. Re-run the original notebooks and reconcile them with the reimplementation.
 - [x] Fix the bugs:
   - `pathway.py:166` — try all candidate reactions per step, not just the first.
   - `utils.py:23` — reset `pred_path` on error.

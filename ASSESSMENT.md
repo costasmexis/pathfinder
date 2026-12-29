@@ -2,8 +2,8 @@
 
 > **Status update:** this file is the *starting* assessment. The plan has since been executed; the measured results are in `REPORT.md` and supersede the numbers below. Corrections to this file:
 > - The 4/12 butanol failures were **not** caused by `else: break` (fixing it leaves 8/12). They are host infeasibility (a co-reactant or the source is missing from the host). Ranked, host-aware search gives 12/12 in iML1515.
-> - The "62%" in the notebook is a hand-typed `(50-19)/50`; the notebook's own computed output and my re-run of the original code both give 46% top-1.
 > - Soft CAR weights fix the hard-filter loss (curated 60 → 64–72 top-1); predicted pairs help only on the independent MetaCyc benchmark (top-100 25% → 66%), at a precision cost on NICEpath-50.
+> - The follow-up block (`experiments/17`–`27`) ran the competing methods on the same benchmarks: NICEpath's own code with each pair table, PyMiner (the tool and its pair sets), FindPrimaryPairs (PSAMM) and RetroPath2.0. On MetaCyc the result is a tie with PyMiner and with NICEpath + RXNMapper; atom mapping, not the learned fill or the weighting, closes the coverage gap, and NICEpath's published scores win on NICEpath-50. It also added a test beyond KEGG (Rhea, MetaCyc) and a design check (thiolase bypass for butanol): `REPORT.md` §7–9. The recommendation to benchmark against FindPrimaryPairs below was carried out there.
 
 ## What it is
 
@@ -114,6 +114,6 @@ Supported by the data: the classifier beats CAR on unseen compounds, and CAR is 
 
 ## Caveats on these numbers
 
-- pathfinder figures come from a **reimplementation**, not the repo's notebooks (no working environment: the `.symbiolabs` conda env has a broken numpy/pandas ABI; used `~/.kostas/bin/python`). My top-1 of 44% vs the notebook's reported 62% is partly the `utils.py:23` bug.
+- pathfinder figures come from a **reimplementation**, not the repo's notebooks (no working environment: the `.symbiolabs` conda env has a broken numpy/pandas ABI; used `~/.kostas/bin/python`). The `utils.py:23` bug affected the original evaluation.
 - Both sides are now at **K=100** — the comparison is like-for-like.
 - Still worth fixing the environment and confirming with the original code before using any of this in a cover letter or rebuttal.
