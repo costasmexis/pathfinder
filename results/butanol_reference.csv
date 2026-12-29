@@ -1,0 +1,7 @@
+graph,source,rank,status,missing_edges
+with cofactor nodes,acetyl-CoA,29,ok,0
+with cofactor nodes,pyruvate,97,ok,0
+cofactor nodes removed,acetyl-CoA,11,ok,0
+cofactor nodes removed,pyruvate,48,ok,0
+"cofactor nodes removed, alpha 0.5",acetyl-CoA,7,ok,0
+"cofactor nodes removed, alpha 0.5",pyruvate,28,ok,0

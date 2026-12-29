@@ -1,0 +1,3297 @@
+[
+ {
+  "host": "e_coli_core",
+  "source": "C00084",
+  "n_candidates": 72,
+  "feasible": [
+   {
+    "rank": 8,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.951005440863112
+   },
+   {
+    "rank": 9,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.951005440863112
+   },
+   {
+    "rank": 10,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.951421970561173
+   },
+   {
+    "rank": 35,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R00238",
+     "R01975",
+     "R03276",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C03561",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.951005440863112
+   },
+   {
+    "rank": 36,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R00238",
+     "R01977",
+     "R03276",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C01144",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.951421970561173
+   }
+  ]
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00024",
+  "n_candidates": 84,
+  "feasible": [
+   {
+    "rank": 8,
+    "compounds": [
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.4266151969606735
+   },
+   {
+    "rank": 9,
+    "compounds": [
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.4266151969606735
+   },
+   {
+    "rank": 10,
+    "compounds": [
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.427031726658733
+   },
+   {
+    "rank": 27,
+    "compounds": [
+     "C00024",
+     "C00332",
+     "C01144",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00238",
+     "R01975",
+     "R03276",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C03561",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.4266151969606735
+   },
+   {
+    "rank": 28,
+    "compounds": [
+     "C00024",
+     "C00332",
+     "C03561",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00238",
+     "R01977",
+     "R03276",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C01144",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.427031726658733
+   }
+  ]
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00074",
+  "n_candidates": 55,
+  "feasible": [
+   {
+    "rank": 43,
+    "compounds": [
+     "C00074",
+     "C00022",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00199",
+     "R00209",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00020 + kegg:C00074 + kegg:C00009 = kegg:C00002 + kegg:C00022 + kegg:C00001",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.642144692340915
+   },
+   {
+    "rank": 44,
+    "compounds": [
+     "C00074",
+     "C00022",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00199",
+     "R00209",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00020 + kegg:C00074 + kegg:C00009 = kegg:C00002 + kegg:C00022 + kegg:C00001",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.642144692340915
+   },
+   {
+    "rank": 45,
+    "compounds": [
+     "C00074",
+     "C00022",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00199",
+     "R00209",
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00020 + kegg:C00074 + kegg:C00009 = kegg:C00002 + kegg:C00022 + kegg:C00001",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.642561222038974
+   }
+  ]
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00022",
+  "n_candidates": 65,
+  "feasible": [
+   {
+    "rank": 25,
+    "compounds": [
+     "C00022",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00209",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.558811359007581
+   },
+   {
+    "rank": 26,
+    "compounds": [
+     "C00022",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00209",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.558811359007581
+   },
+   {
+    "rank": 27,
+    "compounds": [
+     "C00022",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00209",
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.559227888705642
+   },
+   {
+    "rank": 58,
+    "compounds": [
+     "C00022",
+     "C00900",
+     "C04039",
+     "C00141",
+     "C00630",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00006",
+     "R03051",
+     "R01209",
+     "R01210",
+     "R01181",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00022 = kegg:C00900 + kegg:C00011",
+     "kegg:C00900 + kegg:C00005 + kegg:C00080 = kegg:C04039 + kegg:C00006",
+     "kegg:C04039 = kegg:C00141 + kegg:C00001",
+     "kegg:C00141 + kegg:C00010 + kegg:C00003 = kegg:C00630 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00630 = kegg:C00136",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 9.031040118148466
+   },
+   {
+    "rank": 59,
+    "compounds": [
+     "C00022",
+     "C06010",
+     "C04272",
+     "C00141",
+     "C00630",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00226",
+     "R04439",
+     "R04441",
+     "R01210",
+     "R01181",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00022 = kegg:C06010 + kegg:C00011",
+     "kegg:C06010 + kegg:C00005 + kegg:C00080 = kegg:C04272 + kegg:C00006",
+     "kegg:C04272 = kegg:C00141 + kegg:C00001",
+     "kegg:C00141 + kegg:C00010 + kegg:C00003 = kegg:C00630 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00630 = kegg:C00136",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 9.033179247181375
+   }
+  ]
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00497",
+  "n_candidates": 59,
+  "feasible": []
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00149",
+  "n_candidates": 36,
+  "feasible": [
+   {
+    "rank": 17,
+    "compounds": [
+     "C00149",
+     "C04348",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00406",
+     "R00473",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.700899876892922
+   },
+   {
+    "rank": 18,
+    "compounds": [
+     "C00149",
+     "C04348",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00406",
+     "R00473",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.700899876892922
+   },
+   {
+    "rank": 19,
+    "compounds": [
+     "C00149",
+     "C04348",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00406",
+     "R00473",
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.701316406590983
+   }
+  ]
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00122",
+  "n_candidates": 35,
+  "feasible": [
+   {
+    "rank": 11,
+    "compounds": [
+     "C00122",
+     "C00042",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00402",
+     "R00713",
+     "R01644",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00122 + kegg:C00004 + kegg:C00080 = kegg:C00042 + kegg:C00003",
+     "kegg:C00042 + kegg:C00004 + kegg:C00080 = kegg:C00232 + kegg:C00003 + kegg:C00001",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.723663916870162
+   }
+  ]
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00042",
+  "n_candidates": 38,
+  "feasible": [
+   {
+    "rank": 7,
+    "compounds": [
+     "C00042",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00713",
+     "R01644",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00042 + kegg:C00004 + kegg:C00080 = kegg:C00232 + kegg:C00003 + kegg:C00001",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.723663916870162
+   },
+   {
+    "rank": 23,
+    "compounds": [
+     "C00042",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C02331",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00713",
+     "R01644",
+     "R05336",
+     "R05337",
+     "R03031",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00042 + kegg:C00004 + kegg:C00080 = kegg:C00232 + kegg:C00003 + kegg:C00001",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C02331 + kegg:C00001",
+     "kegg:C02331 = kegg:C00877",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.724080446568221
+   },
+   {
+    "rank": 36,
+    "compounds": [
+     "C00042",
+     "C00091",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00405",
+     "R09280",
+     "R01644",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00002 + kegg:C00042 + kegg:C00010 = kegg:C00008 + kegg:C00009 + kegg:C00091",
+     "kegg:C00091 + kegg:C00005 + kegg:C00080 = kegg:C00232 + kegg:C00006 + kegg:C00010",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.866521059727305
+   },
+   {
+    "rank": 37,
+    "compounds": [
+     "C00042",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C00877",
+     "C18026",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00713",
+     "R01644",
+     "R05336",
+     "R10782",
+     "R09291",
+     "R08924",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00042 + kegg:C00004 + kegg:C00080 = kegg:C00232 + kegg:C00003 + kegg:C00001",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00011 + kegg:C00005 + kegg:C00080 = kegg:C18026 + kegg:C00006",
+     "kegg:C00008 + kegg:C00009 + kegg:C18026 = kegg:C00002 + kegg:C00288 + kegg:C00136 + kegg:C00080",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.895124858336162
+   }
+  ]
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00036",
+  "n_candidates": 26,
+  "feasible": []
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00091",
+  "n_candidates": 92,
+  "feasible": [
+   {
+    "rank": 40,
+    "compounds": [
+     "C00091",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R10343",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00033 = kegg:C00024 + kegg:C00042",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.610047149623394
+   },
+   {
+    "rank": 41,
+    "compounds": [
+     "C00091",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R10343",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00033 = kegg:C00024 + kegg:C00042",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.610047149623394
+   },
+   {
+    "rank": 42,
+    "compounds": [
+     "C00091",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R10343",
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00033 = kegg:C00024 + kegg:C00042",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.610463679321455
+   },
+   {
+    "rank": 51,
+    "compounds": [
+     "C00091",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R09280",
+     "R01644",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00005 + kegg:C00080 = kegg:C00232 + kegg:C00006 + kegg:C00010",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.723663916870162
+   }
+  ]
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00111",
+  "n_candidates": 49,
+  "feasible": []
+ },
+ {
+  "host": "e_coli_core",
+  "source": "C00158",
+  "n_candidates": 31,
+  "feasible": []
+ },
+ {
+  "host": "iML1515",
+  "source": "C00084",
+  "n_candidates": 72,
+  "feasible": [
+   {
+    "rank": 4,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.015083359612312
+   },
+   {
+    "rank": 8,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.951005440863112
+   },
+   {
+    "rank": 9,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.951005440863112
+   },
+   {
+    "rank": 10,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.951421970561173
+   },
+   {
+    "rank": 11,
+    "compounds": [
+     "C00084",
+     "C00024",
+     "C11062",
+     "C02331",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00228",
+     "R05336",
+     "R05337",
+     "R03031",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00084 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00004 + kegg:C00080",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C02331 + kegg:C00001",
+     "kegg:C02331 = kegg:C00877",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.015499889310371
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00024",
+  "n_candidates": 84,
+  "feasible": [
+   {
+    "rank": 4,
+    "compounds": [
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 5.490693115709872
+   },
+   {
+    "rank": 8,
+    "compounds": [
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.4266151969606735
+   },
+   {
+    "rank": 9,
+    "compounds": [
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.4266151969606735
+   },
+   {
+    "rank": 10,
+    "compounds": [
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.427031726658733
+   },
+   {
+    "rank": 11,
+    "compounds": [
+     "C00024",
+     "C11062",
+     "C02331",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R05336",
+     "R05337",
+     "R03031",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C02331 + kegg:C00001",
+     "kegg:C02331 = kegg:C00877",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.491109645407931
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00074",
+  "n_candidates": 55,
+  "feasible": [
+   {
+    "rank": 17,
+    "compounds": [
+     "C00074",
+     "C00022",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00199",
+     "R00209",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00020 + kegg:C00074 + kegg:C00009 = kegg:C00002 + kegg:C00022 + kegg:C00001",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 9.706222611090114
+   },
+   {
+    "rank": 28,
+    "compounds": [
+     "C00074",
+     "C00022",
+     "C00100",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00199",
+     "R00930",
+     "R00928",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00020 + kegg:C00074 + kegg:C00009 = kegg:C00002 + kegg:C00022 + kegg:C00001",
+     "kegg:C00683 + kegg:C00022 = kegg:C00100 + kegg:C00036",
+     "kegg:C00033 + kegg:C00100 = kegg:C00024 + kegg:C00163",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.442885883425925
+   },
+   {
+    "rank": 30,
+    "compounds": [
+     "C00074",
+     "C00036",
+     "C00149",
+     "C04348",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00341",
+     "R00342",
+     "R00406",
+     "R00473",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00008 + kegg:C00074 + kegg:C00011 = kegg:C00002 + kegg:C00036",
+     "kegg:C00036 + kegg:C00004 + kegg:C00080 = kegg:C00149 + kegg:C00003",
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.457025172968686
+   },
+   {
+    "rank": 43,
+    "compounds": [
+     "C00074",
+     "C00022",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00199",
+     "R00209",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00020 + kegg:C00074 + kegg:C00009 = kegg:C00002 + kegg:C00022 + kegg:C00001",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.642144692340915
+   },
+   {
+    "rank": 44,
+    "compounds": [
+     "C00074",
+     "C00022",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00199",
+     "R00209",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00020 + kegg:C00074 + kegg:C00009 = kegg:C00002 + kegg:C00022 + kegg:C00001",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.642144692340915
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00022",
+  "n_candidates": 65,
+  "feasible": [
+   {
+    "rank": 12,
+    "compounds": [
+     "C00022",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00209",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.62288927775678
+   },
+   {
+    "rank": 18,
+    "compounds": [
+     "C00022",
+     "C00100",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00930",
+     "R00928",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00683 + kegg:C00022 = kegg:C00100 + kegg:C00036",
+     "kegg:C00033 + kegg:C00100 = kegg:C00024 + kegg:C00163",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.359552550092591
+   },
+   {
+    "rank": 25,
+    "compounds": [
+     "C00022",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00209",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.558811359007581
+   },
+   {
+    "rank": 26,
+    "compounds": [
+     "C00022",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00209",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.558811359007581
+   },
+   {
+    "rank": 27,
+    "compounds": [
+     "C00022",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00209",
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.559227888705642
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00497",
+  "n_candidates": 59,
+  "feasible": [
+   {
+    "rank": 13,
+    "compounds": [
+     "C00497",
+     "C00022",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00215",
+     "R00209",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00497 + kegg:C00003 = kegg:C00022 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 9.42288927775678
+   },
+   {
+    "rank": 21,
+    "compounds": [
+     "C00497",
+     "C00022",
+     "C00100",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00215",
+     "R00930",
+     "R00928",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00497 + kegg:C00003 = kegg:C00022 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00683 + kegg:C00022 = kegg:C00100 + kegg:C00036",
+     "kegg:C00033 + kegg:C00100 = kegg:C00024 + kegg:C00163",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.15955255009259
+   },
+   {
+    "rank": 31,
+    "compounds": [
+     "C00497",
+     "C00022",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00215",
+     "R00209",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00497 + kegg:C00003 = kegg:C00022 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.358811359007582
+   },
+   {
+    "rank": 32,
+    "compounds": [
+     "C00497",
+     "C00022",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00215",
+     "R00209",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00497 + kegg:C00003 = kegg:C00022 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.358811359007582
+   },
+   {
+    "rank": 33,
+    "compounds": [
+     "C00497",
+     "C00022",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00215",
+     "R00209",
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00497 + kegg:C00003 = kegg:C00022 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 10.359227888705641
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00149",
+  "n_candidates": 36,
+  "feasible": [
+   {
+    "rank": 7,
+    "compounds": [
+     "C00149",
+     "C04348",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00406",
+     "R00473",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.764977795642123
+   },
+   {
+    "rank": 16,
+    "compounds": [
+     "C00149",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00472",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00149 + kegg:C00010 = kegg:C00024 + kegg:C00001 + kegg:C00048",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.655250077735188
+   },
+   {
+    "rank": 17,
+    "compounds": [
+     "C00149",
+     "C04348",
+     "C00024",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00406",
+     "R00473",
+     "R00238",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.700899876892922
+   },
+   {
+    "rank": 18,
+    "compounds": [
+     "C00149",
+     "C04348",
+     "C00024",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00406",
+     "R00473",
+     "R00238",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.700899876892922
+   },
+   {
+    "rank": 19,
+    "compounds": [
+     "C00149",
+     "C04348",
+     "C00024",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00406",
+     "R00473",
+     "R00238",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "2 kegg:C00024 = kegg:C00010 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.701316406590983
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00122",
+  "n_candidates": 35,
+  "feasible": [
+   {
+    "rank": 11,
+    "compounds": [
+     "C00122",
+     "C00042",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00402",
+     "R00713",
+     "R01644",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00122 + kegg:C00004 + kegg:C00080 = kegg:C00042 + kegg:C00003",
+     "kegg:C00042 + kegg:C00004 + kegg:C00080 = kegg:C00232 + kegg:C00003 + kegg:C00001",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.723663916870162
+   },
+   {
+    "rank": 14,
+    "compounds": [
+     "C00122",
+     "C00149",
+     "C04348",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R01082",
+     "R00406",
+     "R00473",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00122 + kegg:C00001 = kegg:C00149",
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.955453986118313
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00042",
+  "n_candidates": 38,
+  "feasible": [
+   {
+    "rank": 7,
+    "compounds": [
+     "C00042",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00713",
+     "R01644",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00042 + kegg:C00004 + kegg:C00080 = kegg:C00232 + kegg:C00003 + kegg:C00001",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.723663916870162
+   },
+   {
+    "rank": 23,
+    "compounds": [
+     "C00042",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C02331",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00713",
+     "R01644",
+     "R05336",
+     "R05337",
+     "R03031",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00042 + kegg:C00004 + kegg:C00080 = kegg:C00232 + kegg:C00003 + kegg:C00001",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C02331 + kegg:C00001",
+     "kegg:C02331 = kegg:C00877",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.724080446568221
+   },
+   {
+    "rank": 36,
+    "compounds": [
+     "C00042",
+     "C00091",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00405",
+     "R09280",
+     "R01644",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00002 + kegg:C00042 + kegg:C00010 = kegg:C00008 + kegg:C00009 + kegg:C00091",
+     "kegg:C00091 + kegg:C00005 + kegg:C00080 = kegg:C00232 + kegg:C00006 + kegg:C00010",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.866521059727305
+   },
+   {
+    "rank": 37,
+    "compounds": [
+     "C00042",
+     "C00232",
+     "C00989",
+     "C11062",
+     "C00877",
+     "C18026",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00713",
+     "R01644",
+     "R05336",
+     "R10782",
+     "R09291",
+     "R08924",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00042 + kegg:C00004 + kegg:C00080 = kegg:C00232 + kegg:C00003 + kegg:C00001",
+     "kegg:C00232 + kegg:C00004 + kegg:C00080 = kegg:C00989 + kegg:C00003",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00011 + kegg:C00005 + kegg:C00080 = kegg:C18026 + kegg:C00006",
+     "kegg:C00008 + kegg:C00009 + kegg:C18026 = kegg:C00002 + kegg:C00288 + kegg:C00136 + kegg:C00080",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.895124858336162
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00036",
+  "n_candidates": 26,
+  "feasible": [
+   {
+    "rank": 8,
+    "compounds": [
+     "C00036",
+     "C00149",
+     "C04348",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00342",
+     "R00406",
+     "R00473",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00036 + kegg:C00004 + kegg:C00080 = kegg:C00149 + kegg:C00003",
+     "kegg:C00091 + kegg:C00149 = kegg:C00042 + kegg:C04348",
+     "kegg:C04348 = kegg:C00024 + kegg:C00048",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 8.764977795642121
+   },
+   {
+    "rank": 25,
+    "compounds": [
+     "C00036",
+     "C00149",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00342",
+     "R00472",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "<--",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00036 + kegg:C00004 + kegg:C00080 = kegg:C00149 + kegg:C00003",
+     "kegg:C00149 + kegg:C00010 = kegg:C00024 + kegg:C00001 + kegg:C00048",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 9.655250077735188
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00091",
+  "n_candidates": 92,
+  "feasible": [
+   {
+    "rank": 14,
+    "compounds": [
+     "C00091",
+     "C00332",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00410",
+     "R01977",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00164 = kegg:C00042 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C03561 + kegg:C00006",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.490693115709872
+   },
+   {
+    "rank": 15,
+    "compounds": [
+     "C00091",
+     "C00332",
+     "C05116",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00410",
+     "R05576",
+     "R05595",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "<--",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00164 = kegg:C00042 + kegg:C00332",
+     "kegg:C00332 + kegg:C00005 + kegg:C00080 = kegg:C05116 + kegg:C00006",
+     "kegg:C05116 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.490693115709872
+   },
+   {
+    "rank": 16,
+    "compounds": [
+     "C00091",
+     "C00332",
+     "C01144",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00410",
+     "R01975",
+     "R03026",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00164 = kegg:C00042 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.491109645407931
+   },
+   {
+    "rank": 18,
+    "compounds": [
+     "C00091",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R10343",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00033 = kegg:C00024 + kegg:C00042",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 6.674125068372595
+   },
+   {
+    "rank": 37,
+    "compounds": [
+     "C00091",
+     "C00332",
+     "C01144",
+     "C03561",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00410",
+     "R01975",
+     "R03276",
+     "R03027",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "<--",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00091 + kegg:C00164 = kegg:C00042 + kegg:C00332",
+     "kegg:C00332 + kegg:C00004 + kegg:C00080 = kegg:C01144 + kegg:C00003",
+     "kegg:C01144 = kegg:C03561",
+     "kegg:C03561 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 7.490693115709872
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00111",
+  "n_candidates": 49,
+  "feasible": [
+   {
+    "rank": 32,
+    "compounds": [
+     "C00111",
+     "C00546",
+     "C00022",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R01016",
+     "R00203",
+     "R00209",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00111 = kegg:C00546 + kegg:C00009",
+     "kegg:C00546 + kegg:C00003 + kegg:C00001 = kegg:C00022 + kegg:C00004 + kegg:C00080",
+     "kegg:C00022 + kegg:C00010 + kegg:C00003 = kegg:C00024 + kegg:C00011 + kegg:C00004 + kegg:C00080",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 11.598456467983658
+   }
+  ]
+ },
+ {
+  "host": "iML1515",
+  "source": "C00158",
+  "n_candidates": 31,
+  "feasible": [
+   {
+    "rank": 18,
+    "compounds": [
+     "C00158",
+     "C00024",
+     "C11062",
+     "C00877",
+     "C00136",
+     "C01412",
+     "C06142"
+    ],
+    "reactions": [
+     "R00351",
+     "R05336",
+     "R10782",
+     "R01171",
+     "R01172",
+     "R03544"
+    ],
+    "arrows": [
+     "-->",
+     "-->",
+     "-->",
+     "<--",
+     "<--",
+     "-->"
+    ],
+    "equations": [
+     "kegg:C00158 + kegg:C00010 = kegg:C00024 + kegg:C00001 + kegg:C00036",
+     "kegg:C00989 + kegg:C00024 = kegg:C11062 + kegg:C00033",
+     "kegg:C11062 = kegg:C00877 + kegg:C00001",
+     "kegg:C00877 + kegg:C00004 + kegg:C00080 = kegg:C00136 + kegg:C00003",
+     "kegg:C00136 + kegg:C00004 + kegg:C00080 = kegg:C01412 + kegg:C00010 + kegg:C00003",
+     "kegg:C01412 + kegg:C00004 + kegg:C00080 = kegg:C06142 + kegg:C00003"
+    ],
+    "score": 9.727981251303092
+   }
+  ]
+ }
+]

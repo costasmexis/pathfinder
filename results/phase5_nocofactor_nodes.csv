@@ -1,0 +1,7 @@
+top1,top3,top5,top10,top100,median_rank,not_found,graph,benchmark
+40.0,70.0,78.0,82.0,88.0,2.0,6,with cofactor nodes,nicepath50
+40.0,74.0,80.0,84.0,92.0,2.0,4,cofactor nodes removed,nicepath50
+38.9,44.4,44.4,50.0,50.0,1.0,9,with cofactor nodes,pyminer18
+38.9,44.4,44.4,50.0,50.0,1.0,9,cofactor nodes removed,pyminer18
+22.8,44.3,51.1,56.7,65.7,2.0,358,with cofactor nodes,metacyc
+23.9,45.7,53.1,59.3,67.7,2.0,337,cofactor nodes removed,metacyc
