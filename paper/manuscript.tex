@@ -17,10 +17,10 @@
 \def\floatpagepagefraction{1}
 \def\textpagefraction{.001}
 
-\shorttitle{Atom mapping and conserved-atom pathway search}
+\shorttitle{Atom-mapped conserved-atom pathway search}
 \shortauthors{K. Mexis et~al.}
 
-\title [mode = title]{Atom mapping as the missing coverage in conserved-atom pathway search: a controlled comparison and a thermodynamic assessment of butanol routes}
+\title [mode = title]{Atom mapping closes the coverage gap of conserved-atom pathway search: ranked KEGG routes with host-level thermodynamic screening}
 
 \author[1]{Konstantinos Mexis}
 \cormark[1]
@@ -40,15 +40,15 @@
 \cortext[cor1]{Corresponding author}
 
 \begin{abstract}
-Systematic pathway design for bio-based production begins with a search for routes between a host metabolite and a target, and the search is useful only if its edge weights keep it from running through hub metabolites. NICEpath weights KEGG substrate--product pairs by the conserved atom ratio (CAR), but its curated table covers about one third of the pairs, so that most reference pathways from an independent collection cannot be found. This work develops a controlled comparison to establish which ingredient closes the gap. A search whose pair score comes from the curated table, from atom mapping with RXNMapper and, where mapping fails, from a LightGBM regression validated on unseen compounds, is compared with the real PyMiner, NICEpath's own code, FindPrimaryPairs and RetroPath2.0 on identical pathways. Its ranked paths are linked to host feasibility, max--min driving force (MDF) and flux balance analysis (FBA). On 1,044 MetaCyc pathways mapped to KEGG, curated pairs recover 25\,\% of the reference pathways among the 100 shortest paths and the extended score 66\,\% (held-out half, $n=522$; 95\,\% CI 62--70). The comparison is a tie: any atom-mapped pair set performs within 3 points, the learned fill adds nothing measurable beyond atom mapping, and NICEpath's published scores remain better inside its own benchmark (top-1 66\,\% against 40\,\%). A random split inflates a pair classifier from an AUC of 0.88 to 0.994. For 1-butanol in \textit{Escherichia coli}, a host-feasible route exists for 12 of 12 source metabolites. FBA yield is the stoichiometric limit for all of them, whereas MDF identifies the bottleneck of the validated route (3.6~kJ/mol) and a thiolase bypass (17--22~kJ/mol) that a default reaction rule discards. The gain is located in atom mapping, and the benchmark is released for further searchers.
+Pathway search in reaction databases is the first step of designing a bio-based production route, but the shortest path between two compounds in a graph of substrates and products runs through hub metabolites such as ATP and CoA. Weighting each substrate--product pair by its conserved atom ratio (CAR) removes the hubs, yet it works only for the pairs that carry a curated weight, about one third of those in KEGG. This work extends the weights to every pair by atom-mapping all KEGG reactions with RXNMapper, with a gradient-boosted regression for the pairs that the mapping does not score, and evaluates the extension on independent pathways against NICEpath's code, PyMiner, FindPrimaryPairs and RetroPath2.0 on common pathways. On 1,044 MetaCyc pathways mapped to KEGG, curated weights leave 72\,\% of the reference pathways unreachable because an edge or a compound is missing. With the extended score the reference is among the 100 shortest paths for 66\,\% of the held-out half (95\,\% CI 62--70), against 25\,\% with curated weights. The comparison is a tie: any atom-mapped pair set gives the same coverage within 2 points, the learned score adds nothing measurable beyond the mapping, and NICEpath's curated weights remain better inside its own benchmark (top-1 66\,\% against 40\,\%). A pair classifier that reaches an AUC of 0.994 on a random split reaches 0.88 on unseen compounds. Ranked routes are connected to the host by reaction selection, max--min driving force (MDF) and flux balance analysis. For 1-butanol in \textit{Escherichia coli}, feasible routes exist from 12 of 12 source metabolites; FBA gives the stoichiometric limit for all of them, whereas MDF identifies the thiolase step as the bottleneck of the validated route (3.6~kJ/mol) and separates a malonyl-CoA bypass (17--22~kJ/mol) that a default reaction choice discards.
 \end{abstract}
 
 \begin{highlights}
-\item Atom mapping, not learning, closes the coverage gap of conserved-atom pathway search
-\item Controlled comparison with PyMiner, NICEpath, FindPrimaryPairs and RetroPath2.0 ends in a tie
-\item Random-split evaluation inflates pair classifiers; compound-disjoint evaluation is required
+\item Curated conserved-atom weights leave 72\,\% of independent MetaCyc pathways unreachable
+\item Atom-mapped weights for all KEGG pairs recover 66\,\% of held-out pathways, against 25\,\%
+\item Any atom-mapped pair set performs alike; the learned fallback adds nothing measurable
+\item Pair classifiers must be tested on unseen compounds: AUC 0.994 falls to 0.88
 \item Driving force, not FBA yield, separates butanol routes and exposes a thiolase bypass
-\item Reaction choice per edge decides whether a feasible bypass is found
 \end{highlights}
 
 \begin{keywords}

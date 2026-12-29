@@ -99,3 +99,84 @@ ax.set_yticks(yy); ax.set_yticklabels([n for _, n in sel]); ax.set_xlim(.5, 1.08
 ax.legend(frameon=False, fontsize=7, loc='lower center', bbox_to_anchor=(.5, 1.0))
 fig.tight_layout(); fig.savefig('figs/fig_classifier.pdf'); plt.close(fig)
 print('ok')
+
+# ---- Fig 1: worked example, caffeine biosynthesis (MetaCyc PWY-5037) -----------------
+import json, io
+from rdkit import Chem
+from rdkit.Chem import Draw
+from rdkit.Chem.Draw import rdMolDraw2D
+from PIL import Image
+comp = pd.read_csv('../data/compounds_final.csv').set_index('Entry')
+var = pd.read_csv(R + 'pair_scores_variants.csv')
+ids = ['C01762', 'C16352', 'C16353', 'C07480', 'C07481']
+nice = ['xanthosine', '7-methylxanthosine', '7-methylxanthine', 'theobromine', 'caffeine']
+ribose = Chem.MolFromSmarts('[#6]1[#8][#6]([#6][#8])[#6]([#8])[#6]1[#8]')
+def depict(cid, hl=None, size=(760, 600)):
+    m = Chem.MolFromSmiles(comp.loc[cid, 'SMILES'])
+    d = rdMolDraw2D.MolDraw2DCairo(*size)
+    o = d.drawOptions(); o.bondLineWidth = 3; o.padding = .06; o.baseFontSize = 0.7
+    if hl:
+        d.DrawMolecule(m, highlightAtoms=hl, highlightBonds=[], highlightAtomColors={i: (0.62, 0.78, 0.97) for i in hl})
+    else:
+        d.DrawMolecule(m)
+    d.FinishDrawing()
+    im = Image.open(io.BytesIO(d.GetDrawingText())).convert('RGB')
+    w, h = im.size
+    return im.crop((6, 6, w - 6, h - 6))
+def edge(a, b):
+    for x, y in [(a, b), (b, a)]:
+        s = var[(var.a == x) & (var.b == y)]
+        if len(s): return s.iloc[0]
+fig = plt.figure(figsize=(7.2, 2.5))
+ax = fig.add_axes([0, 0, 1, 1]); ax.axis('off'); ax.set_xlim(0, 5); ax.set_ylim(0, 1)
+for i, (cid, n) in enumerate(zip(ids, nice)):
+    hl = None
+    if cid == 'C16352':
+        m = Chem.MolFromSmiles(comp.loc[cid, 'SMILES']); rib = set(m.GetSubstructMatch(ribose))
+        hl = [a.GetIdx() for a in m.GetAtoms() if a.GetIdx() not in rib]
+    img = depict(cid, hl)
+    ax.imshow(img, extent=(i + .04, i + .86, .30, .93), aspect='auto', zorder=1, interpolation='nearest')
+    ax.text(i + .5, .27, n, ha='center', va='top', fontsize=8, color=DARK)
+for i in range(4):
+    s = edge(ids[i], ids[i + 1]); known = bool(s['known']); v = s['known_only'] if known else s['map']
+    ax.annotate('', xy=(i + 1.04, .62), xytext=(i + .88, .62), arrowprops=dict(arrowstyle='-|>', color=DARK, lw=1.3), zorder=3)
+    col = BLUE if known else ORANGE
+    ax.text(i + .96, .985, f'CAR {v:.2f}', ha='center', va='top', fontsize=7.5, color=col, fontweight='bold')
+    ax.text(i + .96, .915, 'curated' if known else 'atom-mapped', ha='center', va='top', fontsize=6.5, color=col)
+ax.text(1.5, .03, '21 heavy atoms $\\rightarrow$ 12 conserved:  CAR$_r$ = 12/21,  CAR$_p$ = 12/12,  CAR = 0.449', ha='center', fontsize=7.2, color=DARK)
+ax.set_xlim(0, 5); ax.set_ylim(0, 1); fig.savefig('figs/fig_example.png', dpi=300); plt.close(fig)
+
+# ---- Fig 3: fate of the reference pathways in the graph ------------------------------
+bm = pd.read_csv('../data/benchmarks/metacyc_kegg.csv')
+rk = pd.read_csv(R + 'phase3_ranks.csv')
+def fate(variant):
+    col = {'known_only': 'known_only', 'hybrid': 'hybrid'}[variant]
+    ok = var[col].notna() & (var[col] > 0)
+    E = set(); N = set()
+    for a, b in zip(var.a[ok], var.b[ok]): E.add((a, b)); E.add((b, a)); N.add(a); N.add(b)
+    r = rk[(rk.benchmark == 'metacyc') & (rk['transform'] == 'default') & (rk['variant'] == variant)].set_index('idx')
+    out = dict(top1=0, top10=0, top100=0, beyondK=0, edge=0, node=0)
+    for i, row in bm.iterrows():
+        p = row.path.split(',')
+        if r.loc[i, 'status'] == 'ok':
+            k = r.loc[i, 'rank']; out['top1' if k <= 1 else 'top10' if k <= 10 else 'top100'] += 1
+        elif any(x not in N for x in p): out['node'] += 1
+        elif any((a, b) not in E for a, b in zip(p[:-1], p[1:])): out['edge'] += 1
+        else: out['beyondK'] += 1
+    return {k: 100 * v / len(bm) for k, v in out.items()}
+F = {v: fate(v) for v in ['known_only', 'hybrid']}
+print({k: {a: round(b, 1) for a, b in v.items()} for k, v in F.items()})
+cats = [('top1', 'rank 1', BLUE), ('top10', 'rank 2-10', '#6aabf1'), ('top100', 'rank 11-100', '#cce3fd'),
+        ('beyondK', 'in graph, beyond K = 100', '#d9d9d9'), ('edge', 'an edge is missing', ORANGE), ('node', 'a compound has no scored pair', '#a63a00')]
+fig, ax = plt.subplots(figsize=(6.4, 1.9))
+for yi, (v, lab) in enumerate([('hybrid', 'Hybrid score'), ('known_only', 'Curated pairs only')]):
+    left = 0
+    for key, name, c in cats:
+        w = F[v][key]; ax.barh(yi, w, left=left, color=c, height=.6, edgecolor='white', linewidth=1.2, label=name if yi == 0 else None)
+        if w > 4.5: ax.text(left + w / 2, yi, f'{w:.0f}', ha='center', va='center', fontsize=7.5, color='white' if c in (BLUE, ORANGE, '#a63a00') else DARK)
+        left += w
+ax.set_yticks([0, 1]); ax.set_yticklabels(['Hybrid score', 'Curated pairs only']); ax.set_xlim(0, 100)
+ax.set_xlabel('Reference pathways, MetaCyc-KEGG ($n$ = 1,044) (%)')
+ax.legend(frameon=False, ncol=3, fontsize=6.8, loc='lower center', bbox_to_anchor=(.45, 1.0), handlelength=1.1)
+fig.tight_layout(); fig.savefig('figs/fig_fate.pdf'); plt.close(fig)
+print('ok2')
