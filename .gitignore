@@ -162,3 +162,6 @@ cython_debug/
 metnet/data/pairs_final_RPAIRS_smiles.csv
 # third-party clones, downloaded rule sets and scratch copies used by experiments 17-27 (see README section 7)
 third_party/
+
+# MetaNetX downloads (1.1 GB; re-fetched by experiments/28_mnx_reactions.py download)
+data/external/metanetx/

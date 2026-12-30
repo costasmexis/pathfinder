@@ -1,0 +1,13 @@
+subset,a,b,k,diff,lo,hi
+KEGG-mappable,"native + MNX KEGG, Rhea",native KndPad: KEGG + Rhea,1,-2.5,-3.9,-1.1
+KEGG-mappable,"native + MNX KEGG, Rhea",native KndPad: KEGG + Rhea,100,2.1,0.7,3.4
+KEGG-mappable,"native + MNX KEGG, Rhea, BiGG, SABIO-RK, VMH","native + MNX KEGG, Rhea",1,-1.9,-2.7,-1.1
+KEGG-mappable,"native + MNX KEGG, Rhea, BiGG, SABIO-RK, VMH","native + MNX KEGG, Rhea",100,-1.5,-2.5,-0.7
+KEGG-mappable,"native + MNX KEGG, Rhea, BiGG, SABIO-RK, VMH",native KndPad: KEGG + Rhea,1,-4.4,-6.1,-2.8
+KEGG-mappable,"native + MNX KEGG, Rhea, BiGG, SABIO-RK, VMH",native KndPad: KEGG + Rhea,100,0.5,-1.0,2.0
+not KEGG-mappable,"native + MNX KEGG, Rhea",native KndPad: KEGG + Rhea,1,2.4,1.4,3.5
+not KEGG-mappable,"native + MNX KEGG, Rhea",native KndPad: KEGG + Rhea,100,6.1,4.9,7.2
+not KEGG-mappable,"native + MNX KEGG, Rhea, BiGG, SABIO-RK, VMH","native + MNX KEGG, Rhea",1,-0.5,-1.0,0.0
+not KEGG-mappable,"native + MNX KEGG, Rhea, BiGG, SABIO-RK, VMH","native + MNX KEGG, Rhea",100,0.1,-0.4,0.7
+not KEGG-mappable,"native + MNX KEGG, Rhea, BiGG, SABIO-RK, VMH",native KndPad: KEGG + Rhea,1,1.9,0.9,3.0
+not KEGG-mappable,"native + MNX KEGG, Rhea, BiGG, SABIO-RK, VMH",native KndPad: KEGG + Rhea,100,6.2,4.9,7.5

@@ -167,7 +167,7 @@ The `hybrid` row differs by up to 1.3 points from section 4 because NICEpath's c
 
 **Novelty.** A short literature search found no earlier work that adds machine atom mapping to NICEpath-type weighted graphs; the closest are PyMiner (RDT atom mapping, Dice pair sets) and Heath et al. 2010. The comparison shows that on MetaCyc-KEGG this is equivalent to PyMiner's approach. What is added here is the compound-disjoint evaluation of learned pair scores, the controlled comparison above, and the link from ranked paths to host feasibility, thermodynamics and yield.
 
-## 8. Beyond KEGG: Rhea and MetaCyc (`05 --kndpad`, `25`)
+## 8. Beyond KEGG: Rhea, MetaCyc and MetaNetX (`05 --kndpad`, `25`, `28`)
 
 PyMiner's KndPad database (S1 Table): 20,237 compounds, 25,514 reactions (9,928 KEGG-linked, 10,574 Rhea-linked, 3,661 MetaCyc-only) and 2,812 MetaCyc pathways in its own identifiers. RXNMapper mapped 24,586 reactions (96%); each pair gets the largest mapped CAR over the allowed reactions, distance 1/CAR, K=100.
 
@@ -178,6 +178,20 @@ PyMiner's KndPad database (S1 Table): 20,237 compounds, 25,514 reactions (9,928 
 | + MetaCyc-only (25,514), **circular upper bound** | 26.2 / 64.3 / 72.3 (94.8) | 32.6 / 65.2 / 72.8 (85.0) |
 
 The mapped score transfers to a second database (60% at top-100 on KEGG-mappable pathways, against 64–66% in KEGG coordinates). Rhea contributes few of the reactions that the non-KEGG pathways use. The last row is circular (those reactions are in the database because MetaCyc pathways use them) but shows that the scoring is not the limit. ATLASx was not run: its size, the lack of experimental support and the circularity of any MetaCyc evaluation, plus about 3.6 reactions/s for RXNMapper.
+
+**A larger, non-circular reaction database (`28`).** MetaNetX merges KEGG, Rhea, BiGG, SABIO-RK, VMH and others into one namespace with structures for part of the compounds. Of its 45,184 reactions that come from KEGG, Rhea, BiGG, SABIO-RK or VMH, 27,249 have a structure for every compound; RXNMapper mapped 26,394 of them (97%, 24 workers, about 7 minutes). ModelSEED and MetaCyc reactions were left out on purpose: ModelSEED imports MetaCyc, so any MetaCyc benchmark would be circular for them. MetaNetX compounds were matched to KndPad compounds through ChEBI, KEGG, MetaCyc and BiGG cross-references and through the neutralized InChIKey with stereochemistry (10,806 of the 18,796 compounds that occur in mapped pairs matched). The new pairs were added to the native KndPad graph of the table above (edge score = largest mapped CAR, distance 1/CAR, K = 100):
+
+| Graph | KEGG-mappable (n = 1,166): top-1 / 10 / 100 (ceiling) | Non-KEGG (n = 1,646): top-1 / 10 / 100 (ceiling) |
+|---|---|---|
+| Native KndPad, KEGG + Rhea (24,989 edges) | 24.3 / 56.2 / 61.9 (81.4) | 4.7 / 9.2 / 10.2 (13.4) |
+| + MetaNetX KEGG and full Rhea (40,941 edges) | 21.8 / 54.9 / 64.0 (86.1) | 7.1 / 14.3 / 16.3 (21.0) |
+| + MetaNetX BiGG, SABIO-RK, VMH (52,059 edges) | 19.9 / 51.7 / 62.4 (87.6) | 6.6 / 13.9 / 16.4 (22.1) |
+
+Paired bootstrap differences (percentage points, 95% CI, in `results/mnx_paired.csv`): the full Rhea and KEGG set against the native graph gives top-100 +2.1 (0.7 to 3.4) on KEGG-mappable and +6.1 (4.9 to 7.2) on non-KEGG pathways, with top-1 −2.5 (−3.9 to −1.1) on KEGG-mappable pathways; BiGG, SABIO-RK and VMH on top of that give −1.5 (−2.5 to −0.7) and +0.1 (−0.4 to 0.7).
+
+- A bigger curated database helps the pathways with non-KEGG compounds (ceiling 13.4 to 22.1%, top-100 10.2 to 16.4%), almost all of it from the full Rhea. BiGG, SABIO-RK and VMH add nothing measurable.
+- It costs precision: the added edges compete with the KEGG-mappable pathways' edges, and top-1 falls from 24.3 to 19.9%.
+- The graph built from MetaNetX alone reaches only 40.8% top-100 on KEGG-mappable pathways (ceiling 55.7%), against 60.1% (77.4%) for the native KEGG-linked reactions. The difference is lost structures and compound matching (above), so MetaNetX's contribution is a lower bound.
 
 ## 9. Design check: a thiolase bypass for butanol (`21`–`23`)
 

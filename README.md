@@ -265,7 +265,7 @@ Paired bootstrap, pathfinder minus the other method (percentage points, 95% CI; 
 
 **Is anything new?** A search for earlier work that adds machine atom mapping to NICEpath-type weighted graphs found none; the closest are PyMiner (RDT atom mapping with Dice pair sets) and Heath et al. 2010 (path search on KEGG RPAIR atom mappings). The results above show that this addition is equivalent to PyMiner's approach on MetaCyc-KEGG. What the repository adds is the compound-disjoint evaluation of learned pair scores, a controlled comparison of all of the above on one benchmark, and the link from the ranked paths to host feasibility, thermodynamics and yield (sections 5.5 and 5.8).
 
-### 5.7 Beyond KEGG: Rhea and MetaCyc (`experiments/05 --kndpad`, `25`)
+### 5.7 Beyond KEGG: Rhea, MetaCyc and MetaNetX (`experiments/05 --kndpad`, `25`, `28`)
 
 PyMiner's supplement provides a merged database, **KndPad**: 20,237 compounds, 25,514 reactions (9,928 linked to KEGG, 10,574 to Rhea, 3,661 only in MetaCyc) and all 2,812 MetaCyc linear pathways written in its identifiers. RXNMapper mapped 24,586 of the 25,514 reactions (96%). Every pair gets its mapped CAR (largest over the allowed reactions), distance 1/CAR, and the 2,812 reference pathways are ranked among the K = 100 shortest paths. 1,166 pathways consist only of compounds with a KEGG identifier; 1,646 contain at least one compound without one.
 
@@ -278,6 +278,21 @@ PyMiner's supplement provides a merged database, **KndPad**: 20,237 compounds, 2
 - With KEGG-linked reactions only, the KEGG-mappable pathways reach 60% at top-100, close to the 64–66% obtained in KEGG coordinates, so the mapped score transfers to a second database.
 - Rhea adds few of the reactions that the non-KEGG pathways use: recovery of those pathways rises from 5.9% to 10.2%.
 - The last row is **circular** for this benchmark: the 3,661 MetaCyc-only reactions are in the database because MetaCyc pathways use them. It shows that once the reactions are in the graph the same scoring recovers 73% of non-KEGG pathways, so the limit is reaction coverage, not scoring.
+
+**A larger, non-circular reaction database (`experiments/28`).** MetaNetX merges KEGG, Rhea, BiGG, SABIO-RK, VMH and others into one namespace with structures for part of the compounds. Of its 45,184 reactions that come from KEGG, Rhea, BiGG, SABIO-RK or VMH, 27,249 have a structure for every compound; RXNMapper mapped 26,394 of them (97%, 24 workers, about 7 minutes). ModelSEED and MetaCyc reactions were left out on purpose: ModelSEED imports MetaCyc, so any MetaCyc benchmark would be circular for them. MetaNetX compounds were matched to KndPad compounds through ChEBI, KEGG, MetaCyc and BiGG cross-references and through the neutralized InChIKey with stereochemistry (10,806 of the 18,796 compounds that occur in mapped pairs matched). The new pairs were added to the native KndPad graph of the table above (edge score = largest mapped CAR, distance 1/CAR, K = 100):
+
+| Graph | KEGG-mappable (n = 1,166): top-1 / 10 / 100 (ceiling) | Non-KEGG (n = 1,646): top-1 / 10 / 100 (ceiling) |
+|---|---|---|
+| Native KndPad, KEGG + Rhea (24,989 edges) | 24.3 / 56.2 / 61.9 (81.4) | 4.7 / 9.2 / 10.2 (13.4) |
+| + MetaNetX KEGG and full Rhea (40,941 edges) | 21.8 / 54.9 / 64.0 (86.1) | 7.1 / 14.3 / 16.3 (21.0) |
+| + MetaNetX BiGG, SABIO-RK, VMH (52,059 edges) | 19.9 / 51.7 / 62.4 (87.6) | 6.6 / 13.9 / 16.4 (22.1) |
+
+Paired bootstrap differences (percentage points, 95% CI, in `results/mnx_paired.csv`): the full Rhea and KEGG set against the native graph gives top-100 +2.1 (0.7 to 3.4) on KEGG-mappable and +6.1 (4.9 to 7.2) on non-KEGG pathways, with top-1 −2.5 (−3.9 to −1.1) on KEGG-mappable pathways; BiGG, SABIO-RK and VMH on top of that give −1.5 (−2.5 to −0.7) and +0.1 (−0.4 to 0.7).
+
+- A bigger curated database helps the pathways with non-KEGG compounds (ceiling 13.4 to 22.1%, top-100 10.2 to 16.4%), almost all of it from the full Rhea. BiGG, SABIO-RK and VMH add nothing measurable.
+- It costs precision: the added edges compete with the KEGG-mappable pathways' edges, and top-1 falls from 24.3 to 19.9%.
+- The graph built from MetaNetX alone reaches only 40.8% top-100 on KEGG-mappable pathways (ceiling 55.7%), against 60.1% (77.4%) for the native KEGG-linked reactions. The difference is lost structures and compound matching (above), so MetaNetX's contribution is a lower bound.
+
 - ATLASx (predicted reactions beyond all curated databases) was not run: its size (millions of reactions, no experimental support) makes atom mapping with RXNMapper impractical here (about 3.6 reactions/s) and an evaluation against MetaCyc circular.
 
 ### 5.8 Design check: a thiolase bypass for butanol (`experiments/21`–`23`)
@@ -428,9 +443,10 @@ Each script is run from the repository root and writes to `results/`. (The `phas
 | Thiolase-bypass candidates, MDF, yield | `21_design_malonyl_bypass.py`, `22_design_thermo.py`, `23_design_yield.py` | pathfinder, pf-thermo, pathfinder | `design_malonyl_paths.json`, `design_malonyl_thermo*.csv`, `design_malonyl_yield.csv` |
 | RetroPath2.0 sample, scoring | `24_run_retropath2.py [N] [WORKERS] [MINUTES]`, `27_analyze_retropath2.py` | pathfinder + docker | `rp2_runs.jsonl`, `rp2_summary.csv`, `rp2_comparison.csv` |
 | Beyond KEGG: map KndPad reactions, rank the 2,812 pathways | `05_atom_map_car.py --kndpad` (and `--kndpad --second-pass`), `25_beyond_kegg.py` | pf-map, pathfinder | `kndpad_atom_mapped_pairs*.csv`, `beyond_kegg_ranks.csv`, `beyond_kegg_summary.csv` |
+| Larger reaction database: MetaNetX reactions (KEGG, Rhea, BiGG, SABIO-RK, VMH) mapped and added to the KndPad graph | `28_mnx_reactions.py download`, `prepare`, `map SHARD N` (24 shards), `evaluate`, `paired` | pathfinder, pf-map (`map`), pathfinder | `mnx_pairs.csv.gz`, `mnx_ranks.csv`, `mnx_summary.csv`, `mnx_paired.csv`, `mnx_jobs_summary.csv` |
 | Comparison table with paired bootstrap | `26_compare_methods.py` | pathfinder | `method_comparison.csv`, `method_comparison_paired.csv` |
 
-Order: 02 → 03 → 04; 05 (both passes) and 06 → 10 → 11 → 13 and 14 (07 is independent); 13 → 08 → 09 and 12 → 16; 15 needs 13. The comparison block needs 10 and 13 first: 17 → 17b; 18 → 19; 20 (any time after 03); 26 after 11, 17, 19 and 20; 21 → 22 → 23 after 13; 24 → 27; 05 `--kndpad` → 25. Run times on a 64-core machine: 05 `--kndpad` about 40 minutes plus 8 minutes for the second pass; 20 about 30–36 minutes for MetaCyc at 24 workers; 24 about 50 minutes for 23 queries at 12 containers. `experiments/common.py` holds shared helpers (pair table, benchmarks, graph construction, parallel rank evaluation).
+Order: 02 → 03 → 04; 05 (both passes) and 06 → 10 → 11 → 13 and 14 (07 is independent); 13 → 08 → 09 and 12 → 16; 15 needs 13. The comparison block needs 10 and 13 first: 17 → 17b; 18 → 19; 20 (any time after 03); 26 after 11, 17, 19 and 20; 21 → 22 → 23 after 13; 24 → 27; 05 `--kndpad` → 25; 28 `download` → `prepare` → `map` (all shards) → `evaluate` (needs 25's inputs) → `paired`. Run times on a 64-core machine: 05 `--kndpad` about 40 minutes plus 8 minutes for the second pass; 20 about 30–36 minutes for MetaCyc at 24 workers; 24 about 50 minutes for 23 queries at 12 containers; 28 `map` about 7 minutes with 24 workers of 2 threads, `evaluate` about 12 minutes. `experiments/common.py` holds shared helpers (pair table, benchmarks, graph construction, parallel rank evaluation).
 
 ---
 

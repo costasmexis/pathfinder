@@ -60,16 +60,18 @@ fig.tight_layout(); fig.savefig('figs/fig_dial.pdf'); plt.close(fig)
 
 # ---- Fig 4: beyond KEGG + butanol MDF ---------------------------------------------
 b = pd.read_csv(R + 'beyond_kegg_summary.csv')
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.4, 2.7), gridspec_kw={'width_ratios': [1.15, 1]})
-sets = ['KEGG', 'KEGG+Rhea', 'all']
-lab = ['KEGG-linked', '+ Rhea', '+ MetaCyc-only\n(circular)']
-w = .36
+mx = pd.read_csv(R + 'mnx_summary.csv')
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.4, 2.8), gridspec_kw={'width_ratios': [1.55, 1]})
+src = [(b, 'KEGG'), (mx, 'native KndPad: KEGG + Rhea'), (mx, 'native + MNX KEGG, Rhea'),
+       (mx, 'native + MNX KEGG, Rhea, BiGG, SABIO-RK, VMH'), (b, 'all')]
+lab = ['KEGG-linked', '+ Rhea\n(KndPad)', '+ MetaNetX\nKEGG, Rhea', '+ BiGG, SABIO-\nRK, VMH', '+ MetaCyc-only\n(circular)']
+w = .38
 for i, (sub, c, t) in enumerate([('KEGG-mappable', BLUE, 'KEGG-mappable (n = 1,166)'), ('not KEGG-mappable', ORANGE, 'non-KEGG compounds (n = 1,646)')]):
-    v = [b[(b.set == s) & (b.subset == sub)].top100.iloc[0] for s in sets]
-    xs = np.arange(3) + (i - .5) * w
+    v = [d[(d.set == s_) & (d.subset == sub)].top100.iloc[0] for d, s_ in src]
+    xs = np.arange(5) + (i - .5) * w
     a1.bar(xs, v, w * .92, color=c, label=t)
     for x, vv in zip(xs, v): a1.text(x, vv + 1.5, f'{vv:.0f}', ha='center', fontsize=7)
-a1.set_xticks(range(3)); a1.set_xticklabels(lab); a1.set_ylim(0, 92); a1.set_ylabel('MetaCyc top-100 (%)')
+a1.set_xticks(range(5)); a1.set_xticklabels(lab, fontsize=6.3); a1.set_ylim(0, 92); a1.set_ylabel('MetaCyc top-100 (%)')
 a1.legend(frameon=False, fontsize=6.8, loc='upper left'); a1.set_title('Reaction database in the graph', fontsize=8)
 rt = ['Thiolase\nroute', 'Malonyl-CoA,\ndefault choice', 'Malonyl-CoA,\nATP carboxylase']
 vals = [3.6, -1.7, np.array([19.1, 22.1, 17.0])]
