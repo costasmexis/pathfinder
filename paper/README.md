@@ -7,4 +7,4 @@
 - `quoted_numbers.py` — prints the numbers quoted in the text that are not in `../REPORT.md` (split of the uncurated pairs, values of the learned fill, caffeine example)
 - Build: `PATH=~/miniconda3/envs/tex/bin:$PATH tectonic manuscript.tex`
 
-All numbers are copied from `../REPORT.md` (which the experiment scripts produce). Red `[...]` marks open items (authors, funding, repo URL/DOI).
+All numbers are copied from `../REPORT.md` and `../results/` (which the experiment scripts produce; the reaction-database comparison of Section 4.6 is `../experiments/28_mnx_reactions.py`) or printed by `quoted_numbers.py`. Red `[...]` marks open items (authors, funding, repo URL/DOI).

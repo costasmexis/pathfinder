@@ -43,4 +43,4 @@ Prompted by the criticism that the first draft read like an assignment. Sources 
 - Worked examples: caffeine (R07918, 21 -> 12 atoms, CAR 0.449, rank 2 with hybrid), pyruvate -> meso-2,3-butanediol (mapped 0.56, 0.56, 1.00; rank 1), L-histidine degradation (mapped 0.87, 0.88), squalene -> (S)-2,3-epoxysqualene (0.95).
 
 ## Still to verify before submission
-- [U] entries in refs.bib (author lists marked "and others", Lin 2022 volume/article number, Kuwahara 2016 pages, Zheng 2022 volume/article number, Bar-Even 2012 journal details); Liu 2025 at abstract level only; PyMiner KndPad counts (see above).
+- [U] entries in refs.bib (author lists marked "and others", Lin 2022 volume/article number, Kuwahara 2016 pages, Zheng 2022 volume/article number, Bar-Even 2012 journal details); Liu 2025 at abstract level only; Moretti 2021 (MetaNetX, written from memory); PyMiner KndPad counts (see above).

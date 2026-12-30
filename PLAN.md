@@ -1,6 +1,6 @@
 # pathfinder — plan
 
-**Status (2026-12-29): executed; results and deviations in `REPORT.md`.** Boxes below are ticked where done; the limitations are in `REPORT.md` §10. A follow-up block (`experiments/17`–`27`) then ran the competing methods, tried databases beyond KEGG and added a design check: `REPORT.md` §7–9.
+**Status (2026-12-30): executed; results and deviations in `REPORT.md`.** Boxes below are ticked where done; the limitations are in `REPORT.md` §10. A follow-up block (`experiments/17`–`28`) then ran the competing methods, tried databases beyond KEGG and added a design check: `REPORT.md` §7–9.
 
 **Target claim:** CAR needs atom mapping, so it is undefined for most of KEGG. We predict a continuous main-pair score from structure alone and use it as a soft edge weight, then couple the search to thermodynamics and GEM yield.
 
