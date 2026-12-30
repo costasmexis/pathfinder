@@ -48,6 +48,7 @@ pathfinder keeps the soft CAR weighting, fills in the missing pair scores (atom 
 | Does a hard main/not-main filter lose pathways? | Yes. On 50 reference pathways, deleting non-main pairs gives top-1 = 60%; soft CAR weights on the same pairs give 64–72%. A filter that adds pairs predicted "main" by a fingerprint Random Forest gives 42%. |
 | Is the search itself sound? | Yes. With NICEpath's own pair scores and its exponential distance, top-1/3/5/10/100 = 72/84/88/88/92%, within 2 points of NICEpath's published 74/86/90/92/94. |
 | Does the extended pair score help? | On an independent benchmark of 1,044 MetaCyc pathways, curated pairs recover **25%** of reference pathways within the 100 shortest paths; the extended score recovers **66%** (held-out half, 95% CI 62–70), and top-1 rises from 11% to 24%. |
+| Why does the curated search fail on independent pathways? | Coverage. With curated weights 72% of the 1,044 MetaCyc pathways cannot be returned at all (22.6% lack an edge, 49.6% contain a compound that no curated pair touches); the hybrid score leaves 19% unreachable (section 5.3). |
 | What does it cost? | On the 50 central-metabolism pathways (where all reference edges are already curated), top-1 falls from 64–72% to 40–54%, depending on how much the extended scores are trusted. This is a tunable dial (section 5.4). |
 | Is a learned pair score honest? | Under compound-disjoint cross-validation a LightGBM main-pair classifier reaches AUC 0.939; a fingerprint Random Forest evaluated the same way reaches 0.882, and 0.994 under a random split, which shows that random-split numbers are inflated by duplicate pairs and shared compounds. |
 | Does it work end to end? | For 12 butanol source metabolites, a host-feasible pathway exists in iML1515 for all 12 (11 also thermodynamically feasible) and for 8/12 in the small `e_coli_core` model. The experimentally validated route (thiolase, hbd, crt, ter, adhE2) ranks 7th–11th and its MDF is 3.6 kJ/mol, bottlenecked at thiolase. |
@@ -175,6 +176,19 @@ The same Random Forest scores AUC 0.994 under a random split and 0.900 when grou
 | **Hybrid (`1/CAR`), selected on the dev half** | **23.8 / 57.5 / 66.3** | 40 / 82 / 88 | 38.9 / 50.0 |
 
 Selected hybrid, test half: top-1 23.8 (20.1–27.6), top-10 57.5 (53.1–61.7), top-100 66.3 (62.5–70.1). An unweighted shortest path on all pairs (hop count) gives 0.7 / 8.7 / 28.1 on the full MetaCyc set, so the weights, not the graph alone, do the work. The 50- and 18-pathway sets are too small to separate variants (confidence half-widths ±12–25 points); only MetaCyc-KEGG can.
+
+**Where the reference pathways are lost** (whole MetaCyc-KEGG set, n = 1,044; `1/CAR`, K = 100, cofactors in the graph; `paper/make_figures.py` draws `paper/figs/fig_fate.pdf`). Every pathway falls in exactly one class, in percent:
+
+| Pair score | rank 1 | rank 2–10 | rank 11–100 | in graph, beyond K | an edge is missing | a compound has no scored pair |
+|---|---|---|---|---|---|---|
+| Curated only | 11.5 | 11.3 | 2.3 | 2.7 | 22.6 | 49.6 |
+| Hybrid | 22.8 | 33.9 | 9.0 | 15.2 | 13.3 | 5.7 |
+
+With curated weights 72% of the pathways cannot be returned at all, and half contain a compound that no curated pair touches, so the limit is coverage, not ranking. The hybrid score raises the share found within K = 100 from 25.1% to 65.7% on the whole set; the share that is in the graph but beyond rank 100 grows from 2.7% to 15.2% as edges are added. The last class checks every compound of the pathway; the `node_missing` status of the search checks only the end points.
+
+**What the learned fill covers** (`paper/quoted_numbers.py`). Of the 20,700 pairs without a curated CAR, 8,231 have a nonzero mapped CAR, 11,782 occur only in reactions that mapped but conserve no atom between the two compounds, and 687 occur only in reactions that could not be mapped. The LightGBM regression fills the last two groups (12,469 pairs). Its median predicted CAR is 0.095 (IQR 0.065–0.130) for the 11,782 and 0.134 (0.076–0.224) for the 687, so the fill adds long edges that enter a path only when no atom-conserving alternative exists, which is why it changes little on MetaCyc.
+
+**Worked examples** (curated or mapped CAR per edge). Caffeine biosynthesis (MetaCyc PWY-5037; KEGG C01762 → C16352 → C16353 → C07480 → C07481): 0.93 curated, **0.449 mapped** (R07918, 7-methylxanthosine → 7-methylxanthine: 21 heavy atoms of which 12 are conserved, CAR_r = 12/21, CAR_p = 12/12), 0.888 and 0.895 curated; rank 2 with the hybrid score, not returned with curated weights. Pyruvate → (S)-acetolactate → (R)-acetoin → meso-2,3-butanediol has no curated pair; mapped CAR 0.556, 0.556 and 1.000; rank 1 with the hybrid score. In the degradation of L-histidine to N-formimino-L-glutamate (via urocanate and 4-imidazolone-5-propanoate) two of three edges are uncurated (mapped 0.868 and 0.878); squalene → (S)-2,3-epoxysqualene is uncurated (mapped 0.952).
 
 ### 5.4 The precision / coverage dial
 
@@ -443,6 +457,7 @@ Each script is run from the repository root and writes to `results/`. (The `phas
 | Thiolase-bypass candidates, MDF, yield | `21_design_malonyl_bypass.py`, `22_design_thermo.py`, `23_design_yield.py` | pathfinder, pf-thermo, pathfinder | `design_malonyl_paths.json`, `design_malonyl_thermo*.csv`, `design_malonyl_yield.csv` |
 | RetroPath2.0 sample, scoring | `24_run_retropath2.py [N] [WORKERS] [MINUTES]`, `27_analyze_retropath2.py` | pathfinder + docker | `rp2_runs.jsonl`, `rp2_summary.csv`, `rp2_comparison.csv` |
 | Beyond KEGG: map KndPad reactions, rank the 2,812 pathways | `05_atom_map_car.py --kndpad` (and `--kndpad --second-pass`), `25_beyond_kegg.py` | pf-map, pathfinder | `kndpad_atom_mapped_pairs*.csv`, `beyond_kegg_ranks.csv`, `beyond_kegg_summary.csv` |
+| Paper figures and the numbers quoted in the paper text that are not in this repository's reports | `paper/make_figures.py`, `paper/quoted_numbers.py` | pathfinder (RDKit) | `paper/figs/*` |
 | Larger reaction database: MetaNetX reactions (KEGG, Rhea, BiGG, SABIO-RK, VMH) mapped and added to the KndPad graph | `28_mnx_reactions.py download`, `prepare`, `map SHARD N` (24 shards), `evaluate`, `paired` | pathfinder, pf-map (`map`), pathfinder | `mnx_pairs.csv.gz`, `mnx_ranks.csv`, `mnx_summary.csv`, `mnx_paired.csv`, `mnx_jobs_summary.csv` |
 | Comparison table with paired bootstrap | `26_compare_methods.py` | pathfinder | `method_comparison.csv`, `method_comparison_paired.csv` |
 

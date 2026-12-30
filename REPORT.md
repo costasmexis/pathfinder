@@ -2,13 +2,13 @@
 
 pathfinder searches KEGG for routes between two metabolites on a graph whose edges are weighted by atom conservation (CAR, the conserved atom ratio), extends that weight from the ~34% of KEGG pairs with curated values to every pair (atom mapping + machine learning), then selects host-feasible reactions and checks thermodynamics (max-min driving force, MDF) and yield (flux balance analysis, FBA). See `README.md` for the method; this report holds the results.
 
-Everything below is reproduced by the numbered scripts in `experiments/` (env: `requirements.txt`; atom mapping needs `pf-map`, thermodynamics `pf-thermo`, FindPrimaryPairs `pf-psamm`, PyMiner `pf-pyminer`, RetroPath2.0 docker; see the header of each script and README section 7). Raw outputs are in `results/`.
+Everything below is reproduced by the numbered scripts in `experiments/` (env: `requirements.txt`; atom mapping needs `pf-map`, thermodynamics `pf-thermo`, FindPrimaryPairs `pf-psamm`, PyMiner `pf-pyminer`, RetroPath2.0 docker; see the header of each script and README section 7). Raw outputs are in `results/`. The pathway-fate table and the worked examples of section 4 are drawn and printed by `paper/make_figures.py` and `paper/quoted_numbers.py`.
 All pathway numbers use NICEpath's protocol: rank of the reference pathway among the K=100 shortest paths (not found = miss).
 
 ## 1. Headline
 
 1. **Soft CAR weights beat a hard main/not-main filter.** Deleting non-main KEGG pairs gives top-1 = 60% on the 50 NICEpath reference pathways; soft CAR distances on the same pairs give 64–72%. With NICEpath's exponential distance, curated pairs reach 72/84/88/88/92 against NICEpath's published 74/86/90/92/94, which validates the search implementation.
-2. **Coverage is what the extended score buys.** On an independent benchmark (1,044 MetaCyc pathways mapped to KEGG), curated pairs recover **25.1%** of the pathways at K=100; adding atom-mapped and learned pair scores recovers **66.3%** (held-out half, n=522; 95% CI 62.5–70.1), and top-1 rises from 10.9% to 23.8%.
+2. **Coverage is what the extended score buys.** On an independent benchmark (1,044 MetaCyc pathways mapped to KEGG), curated pairs recover **25.1%** of the pathways at K=100; adding atom-mapped and learned pair scores recovers **66.3%** (held-out half, n=522; 95% CI 62.5–70.1), and top-1 rises from 10.9% to 23.8%. The curated search fails for lack of edges: 72% of the 1,044 pathways cannot be returned at all (an edge or a compound is missing), against 19% with the hybrid score (section 4).
 3. **The price is precision on central metabolism**: top-1 on NICEpath-50 drops from 64–72% to 40–54% depending on how much the extended scores are trusted (α, section 5). It is a dial, not a free lunch.
 4. **A learned pair classifier must be evaluated compound-disjoint.** LightGBM reaches AUC 0.939 that way; a fingerprint-sum Random Forest reaches 0.882 compound-disjoint but 0.994 under a random split, because the 21,071 labelled rows are only 9,326 unique pairs.
 5. **Against other pathway searchers the result is a tie, not a win.** On the MetaCyc test half (n=522) pathfinder reaches 66.3% top-100; PyMiner (the real tool) 64.8%, NICEpath's own code with RXNMapper CAR added 66.3%, FindPrimaryPairs with CAR weights 50.0%, NICEpath as published 25.7%. The differences to PyMiner and to NICEpath + RXNMapper are within ±3 points; atom mapping, not the learned score or the weighting, produces the gain (section 7).
@@ -75,6 +75,19 @@ A random split inflates the Random Forest to AUC 0.994 (the 21,071 labelled rows
 | Hybrid, exponential | 20.5 / 50.6 / 57.1 | 50 / 84 / 90 | 38.9 / 50.0 |
 
 95% bootstrap CIs for the selected variant on MetaCyc test: top-1 20.1–27.6, top-10 53.1–61.7, top-100 62.5–70.1. The NICEpath-50 and PyMiner-18 differences between variants are within sampling noise (CI half-widths ±12–25 points for n=50 and n=18); only the MetaCyc comparison has enough pathways to separate variants.
+
+**Where the reference pathways are lost** (whole MetaCyc-KEGG set, n = 1,044; `1/CAR`, K = 100, cofactors in the graph; `paper/make_figures.py` draws `paper/figs/fig_fate.pdf`). Every pathway falls in exactly one class, in percent:
+
+| Pair score | rank 1 | rank 2–10 | rank 11–100 | in graph, beyond K | an edge is missing | a compound has no scored pair |
+|---|---|---|---|---|---|---|
+| Curated only | 11.5 | 11.3 | 2.3 | 2.7 | 22.6 | 49.6 |
+| Hybrid | 22.8 | 33.9 | 9.0 | 15.2 | 13.3 | 5.7 |
+
+With curated weights 72% of the pathways cannot be returned at all, and half contain a compound that no curated pair touches, so the limit is coverage, not ranking. The hybrid score raises the share found within K = 100 from 25.1% to 65.7% on the whole set; the share that is in the graph but beyond rank 100 grows from 2.7% to 15.2% as edges are added. The last class checks every compound of the pathway; the `node_missing` status of the search checks only the end points.
+
+**What the learned fill covers** (`paper/quoted_numbers.py`). Of the 20,700 pairs without a curated CAR, 8,231 have a nonzero mapped CAR, 11,782 occur only in reactions that mapped but conserve no atom between the two compounds, and 687 occur only in reactions that could not be mapped. The LightGBM regression fills the last two groups (12,469 pairs). Its median predicted CAR is 0.095 (IQR 0.065–0.130) for the 11,782 and 0.134 (0.076–0.224) for the 687, so the fill adds long edges that enter a path only when no atom-conserving alternative exists, which is why it changes little on MetaCyc.
+
+**Worked examples** (curated or mapped CAR per edge). Caffeine biosynthesis (MetaCyc PWY-5037; KEGG C01762 → C16352 → C16353 → C07480 → C07481): 0.93 curated, **0.449 mapped** (R07918, 7-methylxanthosine → 7-methylxanthine: 21 heavy atoms of which 12 are conserved, CAR_r = 12/21, CAR_p = 12/12), 0.888 and 0.895 curated; rank 2 with the hybrid score, not returned with curated weights. Pyruvate → (S)-acetolactate → (R)-acetoin → meso-2,3-butanediol has no curated pair; mapped CAR 0.556, 0.556 and 1.000; rank 1 with the hybrid score. In the degradation of L-histidine to N-formimino-L-glutamate (via urocanate and 4-imidazolone-5-propanoate) two of three edges are uncurated (mapped 0.868 and 0.878); squalene → (S)-2,3-epoxysqualene is uncurated (mapped 0.952).
 
 ## 5. Precision / coverage dial (`14_pareto.py`)
 
